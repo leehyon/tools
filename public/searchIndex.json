@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-13T01:03:07.204Z",
+  "updatedAt": "2026-11-23T02:00:56.859Z",
   "tools": [
     {
       "name": "Starship",
@@ -6121,6 +6121,32 @@
         "Security & Privacy"
       ],
       "timestamp": 1794531768
+    },
+    {
+      "name": "13ft",
+      "url": "https://github.com/wasi-master/13ft",
+      "tldr": "自托管的网页阅读辅助服务，通过模拟 GoogleBot 抓取正文，绕过广告与付费墙并支持多源回退",
+      "scenarios": [
+        "阅读 Medium、纽约时报等站点被付费墙遮挡的文章",
+        "自建服务替代已失效的 12ft.io",
+        "通过 Docker 或 Python 在本地或服务器部署网页正文提取工具",
+        "用浏览器书签小工具一键跳转到可读版本",
+        "为研究或资料收集临时查看单篇文章内容",
+        "在反向代理后搭建带本地化界面的阅读服务"
+      ],
+      "tags": [
+        "Paywall Bypass",
+        "Self-hosted",
+        "Web Scraping",
+        "Privacy",
+        "Python"
+      ],
+      "categories": [
+        "Reading & Information",
+        "System & Automation",
+        "Security & Privacy"
+      ],
+      "timestamp": 1795399235
     }
   ]
 }
