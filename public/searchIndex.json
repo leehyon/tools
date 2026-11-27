@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-23T02:00:56.859Z",
+  "updatedAt": "2026-11-27T01:43:21.794Z",
   "tools": [
     {
       "name": "Starship",
@@ -6147,6 +6147,31 @@
         "Security & Privacy"
       ],
       "timestamp": 1795399235
+    },
+    {
+      "name": "PenGPT",
+      "url": "https://greydanus.github.io/2026/11/12/pengpt/",
+      "tldr": "一个小型 Transformer 能从文本生成手写和简笔画，并能根据少量样例模仿未见过的笔迹",
+      "scenarios": [
+        "根据输入文字生成不同书写者的手写体内容",
+        "用少量真实笔迹样例模仿新书写者的风格续写",
+        "从照片中提取笔迹风格并生成同风格文字",
+        "根据文字提示自动绘制简笔画草图",
+        "为设计、教学或创意项目生成手写与草图素材",
+        "研究少样本风格迁移和生成式笔迹模型"
+      ],
+      "tags": [
+        "Handwriting Generation",
+        "Sketch Generation",
+        "Transformer",
+        "Open Source",
+        "Research"
+      ],
+      "categories": [
+        "Developer Tools",
+        "Media & Creativity"
+      ],
+      "timestamp": 1795743780
     }
   ]
 }
