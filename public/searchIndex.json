@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-27T01:43:21.794Z",
+  "updatedAt": "2026-11-27T01:44:16.266Z",
   "tools": [
     {
       "name": "Starship",
@@ -6172,6 +6172,31 @@
         "Media & Creativity"
       ],
       "timestamp": 1795743780
+    },
+    {
+      "name": "Trace",
+      "url": "https://github.com/lxyeternal/Trace",
+      "tldr": "在菜单栏后台自动记录应用、窗口、文件和网页的使用时长，数据默认保存在本机，支持导出与可选同步",
+      "scenarios": [
+        "回顾一天中时间花在哪些应用、文件和网页上",
+        "自动整理项目工时，无需手动开始和停止计时",
+        "按标签统计开发、学习、沟通与娱乐等时间占比",
+        "设置每日目标并跟踪专注连续天数",
+        "生成周报、月报并导出 CSV 数据",
+        "在多台 Mac 间可选同步活动记录"
+      ],
+      "tags": [
+        "Time Tracking",
+        "Activity Tracker",
+        "Open Source",
+        "Privacy First",
+        "Productivity"
+      ],
+      "categories": [
+        "System & Automation",
+        "Data & Analytics"
+      ],
+      "timestamp": 1795743835
     }
   ]
 }
