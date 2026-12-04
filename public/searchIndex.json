@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-27T01:44:16.266Z",
+  "updatedAt": "2026-12-04T02:12:36.553Z",
   "tools": [
     {
       "name": "Starship",
@@ -6197,6 +6197,31 @@
         "Data & Analytics"
       ],
       "timestamp": 1795743835
+    },
+    {
+      "name": "cablepeek",
+      "url": "https://github.com/diegobruegger-prog/cablepeek",
+      "tldr": "插入 USB-C 线缆、硬盘或充电器时，在屏幕边缘对应接口旁显示协商链路速度或充电功率，停留四秒，悬停可复看并弹出磁盘",
+      "scenarios": [
+        "插入线缆后快速判断这根线是 USB 2 还是 10 Gb/s",
+        "确认充电器实际输出功率，以及线缆是否限制了功率",
+        "识别 SD 卡插槽当前的总线模式与理论上限速度",
+        "查看扩展坞或 Hub 后面每个设备各自协商的速度",
+        "在桌面 Mac 主屏边缘定位正在使用的接口位置",
+        "不打开系统信息就安全弹出外接磁盘"
+      ],
+      "tags": [
+        "USB-C",
+        "Menu Bar App",
+        "Hardware Diagnostics",
+        "Open Source",
+        "macOS Utility"
+      ],
+      "categories": [
+        "File Management",
+        "System & Automation"
+      ],
+      "timestamp": 1796350337
     }
   ]
 }
