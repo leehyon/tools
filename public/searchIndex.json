@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T02:12:36.553Z",
+  "updatedAt": "2026-12-11T01:57:14.778Z",
   "tools": [
     {
       "name": "Starship",
@@ -6222,6 +6222,33 @@
         "System & Automation"
       ],
       "timestamp": 1796350337
+    },
+    {
+      "name": "weavon",
+      "url": "https://github.com/weavon/weavon",
+      "tldr": "单文件 Rust 文档转换器，兼容 Pandoc 3.14，支持 56 种输入与 83 种输出格式，内置无需 TeX 的 PDF 引擎，并提供 RAG 分块、语义对比与 Lint 能力",
+      "scenarios": [
+        "将 Markdown 批量转换为 HTML、Word、PDF 等发布格式",
+        "在未安装 TeX 的环境中生成排版 PDF",
+        "把 Word、PDF、LaTeX 等文档转换成统一格式以供检索或归档",
+        "为 RAG 流程把文档切分成带标题层级的 JSONL 分块",
+        "对比两版合同或文档并输出 Word 修订痕迹",
+        "在 CI 与编辑器中做文档格式检查、Lint 和转换",
+        "通过 Python、Node.js、WebAssembly 或 HTTP 服务集成文档转换能力"
+      ],
+      "tags": [
+        "Document Conversion",
+        "Command Line",
+        "PDF Generation",
+        "Rust",
+        "Pandoc Alternative"
+      ],
+      "categories": [
+        "Text Input & Writing",
+        "Developer Tools",
+        "File Management"
+      ],
+      "timestamp": 1796954213
     }
   ]
 }
