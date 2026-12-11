@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T01:57:59.159Z",
+  "updatedAt": "2026-12-11T01:58:51.103Z",
   "tools": [
     {
       "name": "Starship",
@@ -6274,6 +6274,33 @@
         "System & Automation"
       ],
       "timestamp": 1796954261
+    },
+    {
+      "name": "noda",
+      "url": "https://github.com/woodti/noda",
+      "tldr": "纯 Swift 原生 macOS 无限画布，可一键切换手绘与架构双风格，内置思维导图、可编辑表格、AI 生成与本地文件夹管理",
+      "scenarios": [
+        "绘制系统架构图与技术评审配图",
+        "用思维导图梳理产品需求与知识结构",
+        "快速画流程图、数据库 ER 图与排期草图",
+        "把 Markdown 表格粘贴成画布内可编辑表格",
+        "用 AI 一句话生成架构图或对现有画布局部改图",
+        "在一个画板内用多分页组织多张画布",
+        "通过缩略图画廊与拼音搜索管理大量画板"
+      ],
+      "tags": [
+        "Whiteboard",
+        "Diagramming",
+        "Mind Mapping",
+        "Local-first",
+        "Open Source"
+      ],
+      "categories": [
+        "Knowledge Management",
+        "Developer Tools",
+        "Media & Creativity"
+      ],
+      "timestamp": 1796954311
     }
   ]
 }
