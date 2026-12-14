@@ -55,5 +55,6 @@
 - 构建时（`npm run build`）Vite 插件由该 JSON 派生出 `dist/embeddings.bin`（int8）与 `dist/embeddings.meta.json`，并把 JSON 从产物中剔除 —— 页面上线的是 260 KiB 的二进制，而不是 6.4 MiB 的文本
 - 可用 `npm run build-vectors` 单独生成这两个文件以便检查
 - 浏览器仅在启用 Smart search 且已取得 query embedding 时才下载向量；两者缺一都不会下载
+- `searchIndex.json`（约 210 KiB）同样按需加载：首屏不请求，启用 Smart search 时预取一次并缓存
 
 int8 量化按向量自身的最大分量缩放。由于余弦相似度对缩放不变（`cos(q, s·v) = cos(q, v)`），量化系数在分子分母中约掉，因此可以直接在 int8 字节上做检索，无需解码回浮点。与 float32 原始向量对比，实测 top-1 一致率 100%。
