@@ -106,8 +106,3 @@ export function weekStartIsoFromTimestampSeconds(timestampSeconds: number): stri
   monday.setHours(0, 0, 0, 0)
   return `${monday.getFullYear()}-${pad2(monday.getMonth() + 1)}-${pad2(monday.getDate())}`
 }
-
-export function shortDateLabel(iso: string): string {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso.slice(5)
-  return iso
-}
