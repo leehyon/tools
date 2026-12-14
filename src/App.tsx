@@ -1,7 +1,7 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
-import { create, insert, searchVector } from '@orama/orama'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Tool } from './types'
 import { normalizeTool, safeUrl, uniq, weekStartIsoFromTimestampSeconds } from './utils'
+import { loadVectorIndex, searchVectors, type VectorIndex } from './vectorIndex'
 
 type LoadState =
   | { status: 'idle' | 'loading' }
@@ -23,13 +23,6 @@ type SearchIndex = {
   version: number
   updatedAt: string
   tools: SearchTool[]
-}
-
-type EmbeddingsData = {
-  version: number
-  model: string
-  updatedAt: string
-  embeddings: Record<string, number[]>
 }
 
 type SortKey = 'date' | 'name' | 'cat'
@@ -263,7 +256,6 @@ function readUrl(): UrlState {
 export default function App() {
   const [loadState, setLoadState] = useState<LoadState>({ status: 'idle' })
   const [searchIndex, setSearchIndex] = useState<SearchIndex | null>(null)
-  const [embeddings, setEmbeddings] = useState<Record<string, number[]>>({})
   const [recommendResults, setRecommendResults] = useState<SearchTool[]>([])
   const [isSearching, setIsSearching] = useState(false)
   const [smartMode, setSmartMode] = useState(false)
@@ -280,6 +272,18 @@ export default function App() {
   const [isDrawerOpen, setDrawerOpen] = useState(false)
   const [isCompact, setCompact] = useState(false)
   const [tagFilter, setTagFilter] = useState('')
+
+  // Smart search used to fire on every keystroke, which meant one
+  // embedding request per character. Debounce it and drop stale
+  // responses so a slow earlier request cannot overwrite a newer one.
+  const searchTimerRef = useRef<number | null>(null)
+  const searchSeqRef = useRef(0)
+
+  useEffect(() => {
+    return () => {
+      if (searchTimerRef.current !== null) window.clearTimeout(searchTimerRef.current)
+    }
+  }, [])
 
   async function load() {
     setLoadState({ status: 'loading' })
@@ -308,18 +312,9 @@ export default function App() {
   useEffect(() => {
     async function loadSearchIndex() {
       try {
-        const [indexRes, embeddingsRes] = await Promise.all([
-          fetch('/searchIndex.json', { cache: 'no-store' }),
-          fetch('/embeddings.json', { cache: 'no-store' })
-        ])
-
-        if (indexRes.ok) {
-          setSearchIndex((await indexRes.json()) as SearchIndex)
-        }
-
-        if (embeddingsRes.ok) {
-          const embData = (await embeddingsRes.json()) as EmbeddingsData
-          setEmbeddings(embData.embeddings || {})
+        const res = await fetch('/searchIndex.json')
+        if (res.ok) {
+          setSearchIndex((await res.json()) as SearchIndex)
         }
       } catch (e) {
         console.error('Failed to load search index:', e)
@@ -392,44 +387,15 @@ export default function App() {
 
   const visibleRows = useMemo(() => filteredRows.slice(0, page * PAGE_SIZE), [filteredRows, page])
 
-  const oramaDb = useMemo(() => {
-    if (!searchIndex || searchIndex.tools.length === 0) return null
-    if (Object.keys(embeddings).length === 0) return null
+  // The vector index is only needed once the user turns on Smart search,
+  // so it is fetched on demand rather than on every page load.
+  const [vectorIndex, setVectorIndex] = useState<VectorIndex | null>(null)
 
-    const toolsWithEmbeddings = searchIndex.tools.filter((tool) => {
-      const embedding = embeddings[tool.name]
-      return embedding && embedding.length > 0
-    })
-    if (toolsWithEmbeddings.length === 0) return null
-
-    const firstEmbedding = embeddings[toolsWithEmbeddings[0].name]
-    if (!firstEmbedding) return null
-    const embeddingDim = firstEmbedding.length
-
-    const db = create({
-      schema: {
-        name: 'string',
-        tldr: 'string',
-        scenarios: 'string[]',
-        tags: 'string[]',
-        categories: 'string[]',
-        embedding: `vector[${embeddingDim}]`
-      }
-    })
-
-    for (const tool of toolsWithEmbeddings) {
-      insert(db, {
-        name: tool.name,
-        tldr: tool.tldr || '',
-        scenarios: tool.scenarios,
-        tags: tool.tags,
-        categories: tool.categories,
-        embedding: embeddings[tool.name]
-      })
-    }
-
-    return db
-  }, [searchIndex, embeddings])
+  const ensureVectorIndex = useCallback(async (): Promise<VectorIndex | null> => {
+    const index = await loadVectorIndex()
+    if (index) setVectorIndex(index)
+    return index
+  }, [])
 
   const getQueryEmbedding = useCallback(async (text: string): Promise<number[] | null> => {
     const embeddingApiKey = import.meta.env.VITE_EMBEDDING_API_KEY
@@ -468,23 +434,23 @@ export default function App() {
         return
       }
 
+      const seq = ++searchSeqRef.current
       setIsSearching(true)
       try {
-        if (oramaDb) {
-          const queryEmbedding = await getQueryEmbedding(text)
-          if (queryEmbedding) {
-            const vectorResults = await searchVector(oramaDb, {
-              mode: 'vector',
-              vector: { value: queryEmbedding, property: 'embedding' },
-              similarity: 0.3,
-              limit: 15
-            })
+        // Ask the embedding API first: without a query embedding there is
+        // nothing to search against, so the vector index must not be
+        // downloaded at all.
+        const queryEmbedding = await getQueryEmbedding(text)
+        if (queryEmbedding) {
+          const index = vectorIndex ?? (await ensureVectorIndex())
+          if (index) {
+            const hits = searchVectors(index, queryEmbedding, 15, 0.3)
 
             const matchedTools: SearchTool[] = []
             const queryLower = text.toLowerCase()
 
-            for (const hit of vectorResults.hits) {
-              const tool = searchIndex.tools.find((item) => item.name === hit.document.name)
+            for (const hit of hits) {
+              const tool = searchIndex.tools.find((item) => item.name === hit.name)
               if (!tool) continue
               let matchedScenario = ''
               for (const scenario of tool.scenarios) {
@@ -499,6 +465,7 @@ export default function App() {
               matchedTools.push({ ...tool, matchedScenario })
             }
 
+            if (seq !== searchSeqRef.current) return
             setRecommendResults(matchedTools)
             setIsSearching(false)
             return
@@ -550,6 +517,7 @@ export default function App() {
         }
 
         scoredTools.sort((a, b) => b.score - a.score)
+        if (seq !== searchSeqRef.current) return
         setRecommendResults(scoredTools.slice(0, 10).map((item) => item.tool))
       } catch (e) {
         console.error('Search error:', e)
@@ -558,7 +526,7 @@ export default function App() {
         setIsSearching(false)
       }
     },
-    [oramaDb, searchIndex, getQueryEmbedding]
+    [vectorIndex, ensureVectorIndex, searchIndex, getQueryEmbedding]
   )
 
   const toggleTag = useCallback((tag: string) => {
@@ -684,13 +652,22 @@ export default function App() {
             aria-label="Search tools"
             value={query}
             onChange={(event) => {
-              setQuery(event.target.value)
+              const value = event.target.value
+              setQuery(value)
               setPage(1)
-              if (smartMode && event.target.value.trim()) {
-                void handleSmartSearch(event.target.value)
-              } else if (!event.target.value.trim()) {
+
+              if (!smartMode) return
+
+              if (!value.trim()) {
                 setRecommendResults([])
+                return
               }
+
+              if (searchTimerRef.current !== null) window.clearTimeout(searchTimerRef.current)
+              searchTimerRef.current = window.setTimeout(() => {
+                searchTimerRef.current = null
+                void handleSmartSearch(value)
+              }, 300)
             }}
           />
           <span className="kbd">/</span>

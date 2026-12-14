@@ -1,4 +1,10 @@
 node_modules/
 dist/
+dist-test/
 .DS_Store
 .vscode/
+
+# Derived from public/embeddings.json at build time by the Vite plugin.
+# The JSON stays committed (the sync workflow owns it); these do not.
+public/embeddings.bin
+public/embeddings.meta.json
