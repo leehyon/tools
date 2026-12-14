@@ -1950,35 +1950,6 @@
   },
   {
     "month": "202604",
-    "name": "CoPaw",
-    "url": "https://copaw.agentscope.io/",
-    "timestamp": 1775021897,
-    "tags": [
-      "AI Assistant",
-      "Multi-Agent",
-      "Privacy-Focused",
-      "Cross-Platform",
-      "Open Source"
-    ],
-    "categories": [
-      "Developer Tools",
-      "System & Automation",
-      "Communication"
-    ],
-    "Platform": [
-      "Mac",
-      "Windows",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web",
-      "Browser Extension"
-    ],
-    "tldr": "一个可本地部署的 AI 助手工作台，支持多平台接入与能力扩展",
-    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202604/2026-04-01-copaw.md"
-  },
-  {
-    "month": "202604",
     "name": "oxideterm",
     "url": "https://github.com/AnalyseDeCircuit/oxideterm",
     "timestamp": 1775194202,
@@ -5797,31 +5768,6 @@
   },
   {
     "month": "202612",
-    "name": "metrik",
-    "url": "https://github.com/keros68/metrik",
-    "timestamp": 1797222346,
-    "tags": [
-      "Token Usage",
-      "Local-First",
-      "Desktop Widget",
-      "AI Agents",
-      "Open Source"
-    ],
-    "categories": [
-      "Developer Tools",
-      "System & Automation",
-      "Data & Analytics"
-    ],
-    "Platform": [
-      "Mac",
-      "Windows",
-      "Linux"
-    ],
-    "tldr": "统一查看本机多个 AI 编程 Agent 的剩余配额、重置倒计时与 Token 消耗，以桌面小组件或菜单栏面板常驻呈现，数据全部来自本地日志",
-    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-14-metrik.md"
-  },
-  {
-    "month": "202612",
     "name": "apple-design-skill",
     "url": "https://github.com/dickwu/apple-design-skill",
     "timestamp": 1797222421,
@@ -5843,5 +5789,27 @@
     ],
     "tldr": "基于 Apple HIG 的 AI 设计审查技能，可检查 Flutter、React Native、Tauri、Electron 等跨平台界面，覆盖无障碍、图标、深色模式与 iPhone Duo 双屏",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-14-apple-design-skill.md"
+  },
+  {
+    "month": "202612",
+    "name": "GreenVideo",
+    "url": "https://greenvideo.cc/en/",
+    "timestamp": 1797225201,
+    "tags": [
+      "Video Downloader",
+      "Online Tool",
+      "Free",
+      "Multi-platform",
+      "No Registration"
+    ],
+    "categories": [
+      "File Management",
+      "Media & Creativity"
+    ],
+    "Platform": [
+      "Web"
+    ],
+    "tldr": "免费在线解析并下载多平台视频、音频与图片，支持 1000+ 站点，无需安装且不限次数",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-14-greenvideo.md"
   }
 ]

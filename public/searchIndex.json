@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T04:27:21.870Z",
+  "updatedAt": "2026-12-14T05:13:43.392Z",
   "tools": [
     {
       "name": "Starship",
@@ -6380,6 +6380,30 @@
         "Media & Creativity"
       ],
       "timestamp": 1797222421
+    },
+    {
+      "name": "GreenVideo",
+      "url": "https://greenvideo.cc/en/",
+      "tldr": "免费在线解析并下载多平台视频、音频与图片，支持 1000+ 站点，无需安装且不限次数",
+      "scenarios": [
+        "保存 YouTube、TikTok 等平台的视频用于离线观看",
+        "下载社交媒体短视频作为剪辑或二创素材",
+        "提取视频中的音频或图片并保存到本地",
+        "收藏喜欢的 MV、影视片段或知识类视频",
+        "在手机浏览器中快速保存网页视频"
+      ],
+      "tags": [
+        "Video Downloader",
+        "Online Tool",
+        "Free",
+        "Multi-platform",
+        "No Registration"
+      ],
+      "categories": [
+        "File Management",
+        "Media & Creativity"
+      ],
+      "timestamp": 1797225201
     }
   ]
 }
