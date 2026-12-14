@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T04:26:07.631Z",
+  "updatedAt": "2026-12-14T04:27:21.870Z",
   "tools": [
     {
       "name": "Starship",
@@ -6354,6 +6354,32 @@
         "Data & Analytics"
       ],
       "timestamp": 1797222346
+    },
+    {
+      "name": "apple-design-skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "tldr": "基于 Apple HIG 的 AI 设计审查技能，可检查 Flutter、React Native、Tauri、Electron 等跨平台界面，覆盖无障碍、图标、深色模式与 iPhone Duo 双屏",
+      "scenarios": [
+        "让 AI 代码助手按 Apple HIG 审查 Flutter 应用的首页布局与导航结构",
+        "检查 Tauri、Electron 桌面应用是否符合 macOS 菜单栏、窗口与侧边栏惯例",
+        "对界面做无障碍审计，核对对比度、字号缩放与控制尺寸的具体数值",
+        "为 iPhone Duo 折叠双屏适配外屏、内屏、部分折叠与分屏布局",
+        "检查 App 图标、Liquid Glass 材质、深色模式与动效等视觉细节",
+        "用源码扫描找出 Apple Pay 按钮、固定宽度等可能被 App Review 拒绝的写法",
+        "为过于模板化的界面补充设计观点，同时不破坏 iOS 平台习惯"
+      ],
+      "tags": [
+        "Design Review",
+        "Apple HIG",
+        "Agent Skill",
+        "Accessibility Audit",
+        "Open Source"
+      ],
+      "categories": [
+        "Developer Tools",
+        "Media & Creativity"
+      ],
+      "timestamp": 1797222421
     }
   ]
 }
