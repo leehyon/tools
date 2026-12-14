@@ -407,19 +407,20 @@ export default function App() {
 
   const handleSmartSearch = useCallback(
     async (text: string) => {
+      const seq = ++searchSeqRef.current
       if (!text.trim()) {
         setRecommendResults([])
+        setIsSearching(false)
         return
       }
 
-      const seq = ++searchSeqRef.current
       setIsSearching(true)
       try {
         // The search index carries the guide scenarios that the keyword
         // fallback scores against, and it is only needed here.
         const searchIndex = await loadSearchIndex()
         if (!searchIndex) {
-          setRecommendResults([])
+          if (seq === searchSeqRef.current) setRecommendResults([])
           return
         }
 
@@ -507,9 +508,9 @@ export default function App() {
         setRecommendResults(scoredTools.slice(0, 10).map((item) => item.tool))
       } catch (e) {
         console.error('Search error:', e)
-        setRecommendResults([])
+        if (seq === searchSeqRef.current) setRecommendResults([])
       } finally {
-        setIsSearching(false)
+        if (seq === searchSeqRef.current) setIsSearching(false)
       }
     },
     [vectorIndex, ensureVectorIndex, getQueryEmbedding]
@@ -642,6 +643,13 @@ export default function App() {
               setQuery(value)
               setPage(1)
 
+              if (searchTimerRef.current !== null) {
+                window.clearTimeout(searchTimerRef.current)
+                searchTimerRef.current = null
+              }
+              searchSeqRef.current += 1
+              setIsSearching(false)
+
               if (!smartMode) return
 
               if (!value.trim()) {
@@ -649,7 +657,6 @@ export default function App() {
                 return
               }
 
-              if (searchTimerRef.current !== null) window.clearTimeout(searchTimerRef.current)
               searchTimerRef.current = window.setTimeout(() => {
                 searchTimerRef.current = null
                 void handleSmartSearch(value)
@@ -669,6 +676,12 @@ export default function App() {
           title="Semantic search"
           onClick={() => {
             const next = !smartMode
+            if (searchTimerRef.current !== null) {
+              window.clearTimeout(searchTimerRef.current)
+              searchTimerRef.current = null
+            }
+            searchSeqRef.current += 1
+            setIsSearching(false)
             setSmartMode(next)
             setRecommendResults([])
             // Turning Smart search on is a clear intent signal, so the
