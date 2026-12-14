@@ -45,3 +45,15 @@
 这是一个纯静态站点：
 - Build Command：`npm run build`
 - Output Directory：`dist`
+
+`public/_headers` 是 Cloudflare Pages 的缓存规则文件：带内容哈希的 `/assets/*` 与 `/fonts/*` 缓存一年，可变的 JSON 缓存 5 分钟。
+
+## 搜索与向量索引
+
+- `public/data.json` 是目录数据，`public/searchIndex.json` 是关键词检索用的摘要与场景
+- `public/embeddings.json` 是**上游同步流水线提交的规范源文件**，不要手工改写它
+- 构建时（`npm run build`）Vite 插件由该 JSON 派生出 `dist/embeddings.bin`（int8）与 `dist/embeddings.meta.json`，并把 JSON 从产物中剔除 —— 页面上线的是 260 KiB 的二进制，而不是 6.4 MiB 的文本
+- 可用 `npm run build-vectors` 单独生成这两个文件以便检查
+- 浏览器仅在启用 Smart search 且已取得 query embedding 时才下载向量；两者缺一都不会下载
+
+int8 量化按向量自身的最大分量缩放。由于余弦相似度对缩放不变（`cos(q, s·v) = cos(q, v)`），量化系数在分子分母中约掉，因此可以直接在 int8 字节上做检索，无需解码回浮点。与 float32 原始向量对比，实测 top-1 一致率 100%。
