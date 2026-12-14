@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T01:58:51.103Z",
+  "updatedAt": "2026-12-14T04:10:24.785Z",
   "tools": [
     {
       "name": "Starship",
@@ -6301,6 +6301,32 @@
         "Media & Creativity"
       ],
       "timestamp": 1796954311
+    },
+    {
+      "name": "dfdu",
+      "url": "https://github.com/jordond/dfdu",
+      "tldr": "在终端或桌面中快速浏览并清理磁盘占用，提供树状图、重复文件与安全删除建议",
+      "scenarios": [
+        "清理开发机上的缓存、构建产物和旧安装包",
+        "通过 SSH 查看并删除远程服务器上的大文件",
+        "用树状图定位占用空间最大的目录",
+        "对比不同时间的扫描结果，找出体积增长来源",
+        "在 CI 中设置磁盘占用上限并输出 JSON 报告",
+        "浏览重复文件并释放重复占用的空间"
+      ],
+      "tags": [
+        "Disk Usage",
+        "Terminal UI",
+        "Disk Cleanup",
+        "Treemap",
+        "Rust"
+      ],
+      "categories": [
+        "Developer Tools",
+        "File Management",
+        "System & Automation"
+      ],
+      "timestamp": 1797221402
     }
   ]
 }
