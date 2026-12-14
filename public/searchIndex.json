@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T04:10:24.785Z",
+  "updatedAt": "2026-12-14T04:26:07.631Z",
   "tools": [
     {
       "name": "Starship",
@@ -6327,6 +6327,33 @@
         "System & Automation"
       ],
       "timestamp": 1797221402
+    },
+    {
+      "name": "metrik",
+      "url": "https://github.com/keros68/metrik",
+      "tldr": "统一查看本机多个 AI 编程 Agent 的剩余配额、重置倒计时与 Token 消耗，以桌面小组件或菜单栏面板常驻呈现，数据全部来自本地日志",
+      "scenarios": [
+        "同时订阅多个 AI 编程服务时，在同一屏看清各自剩余额度",
+        "额度临近用尽时收到系统通知，避免编码中途被切断",
+        "按周、按项目复盘 Token 消耗与模型占比",
+        "按公开 API 价格折算成本，判断订阅是否划算",
+        "多台电脑通过共享文件夹合并近 30 天用量统计",
+        "脚本或外部小组件通过 quota-json 命令行出口读取配额",
+        "导出 CSV 用于团队或个人账单核对"
+      ],
+      "tags": [
+        "Token Usage",
+        "Local-First",
+        "Desktop Widget",
+        "AI Agents",
+        "Open Source"
+      ],
+      "categories": [
+        "Developer Tools",
+        "System & Automation",
+        "Data & Analytics"
+      ],
+      "timestamp": 1797222346
     }
   ]
 }
