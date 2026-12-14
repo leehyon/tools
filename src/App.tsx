@@ -1,29 +1,13 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Tool } from './types'
+import type { SearchTool, Tool } from './types'
 import { normalizeTool, safeUrl, uniq, weekStartIsoFromTimestampSeconds } from './utils'
+import { loadSearchIndex } from './searchIndex'
 import { loadVectorIndex, searchVectors, type VectorIndex } from './vectorIndex'
 
 type LoadState =
   | { status: 'idle' | 'loading' }
   | { status: 'loaded'; tools: Tool[] }
   | { status: 'error'; message: string }
-
-type SearchTool = {
-  name: string
-  url: string
-  tldr: string | null
-  scenarios: string[]
-  tags: string[]
-  categories: string[]
-  timestamp?: number
-  matchedScenario?: string
-}
-
-type SearchIndex = {
-  version: number
-  updatedAt: string
-  tools: SearchTool[]
-}
 
 type SortKey = 'date' | 'name' | 'cat'
 type Theme = 'dark' | 'light'
@@ -255,7 +239,6 @@ function readUrl(): UrlState {
 
 export default function App() {
   const [loadState, setLoadState] = useState<LoadState>({ status: 'idle' })
-  const [searchIndex, setSearchIndex] = useState<SearchIndex | null>(null)
   const [recommendResults, setRecommendResults] = useState<SearchTool[]>([])
   const [isSearching, setIsSearching] = useState(false)
   const [smartMode, setSmartMode] = useState(false)
@@ -278,6 +261,7 @@ export default function App() {
   // responses so a slow earlier request cannot overwrite a newer one.
   const searchTimerRef = useRef<number | null>(null)
   const searchSeqRef = useRef(0)
+  const warnedMissingKey = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -307,20 +291,6 @@ export default function App() {
 
   useEffect(() => {
     void load()
-  }, [])
-
-  useEffect(() => {
-    async function loadSearchIndex() {
-      try {
-        const res = await fetch('/searchIndex.json')
-        if (res.ok) {
-          setSearchIndex((await res.json()) as SearchIndex)
-        }
-      } catch (e) {
-        console.error('Failed to load search index:', e)
-      }
-    }
-    void loadSearchIndex()
   }, [])
 
   const tools = loadState.status === 'loaded' ? loadState.tools : []
@@ -400,7 +370,12 @@ export default function App() {
   const getQueryEmbedding = useCallback(async (text: string): Promise<number[] | null> => {
     const embeddingApiKey = import.meta.env.VITE_EMBEDDING_API_KEY
     if (!embeddingApiKey) {
-      console.error('No embedding API key configured')
+      // Expected in the deployed build, where the key is not shipped to the
+      // client. Warn once instead of on every keystroke.
+      if (!warnedMissingKey.current) {
+        warnedMissingKey.current = true
+        console.warn('No embedding API key configured — falling back to keyword search')
+      }
       return null
     }
 
@@ -429,7 +404,7 @@ export default function App() {
 
   const handleSmartSearch = useCallback(
     async (text: string) => {
-      if (!text.trim() || !searchIndex) {
+      if (!text.trim()) {
         setRecommendResults([])
         return
       }
@@ -437,6 +412,14 @@ export default function App() {
       const seq = ++searchSeqRef.current
       setIsSearching(true)
       try {
+        // The search index carries the guide scenarios that the keyword
+        // fallback scores against, and it is only needed here.
+        const searchIndex = await loadSearchIndex()
+        if (!searchIndex) {
+          setRecommendResults([])
+          return
+        }
+
         // Ask the embedding API first: without a query embedding there is
         // nothing to search against, so the vector index must not be
         // downloaded at all.
@@ -526,7 +509,7 @@ export default function App() {
         setIsSearching(false)
       }
     },
-    [vectorIndex, ensureVectorIndex, searchIndex, getQueryEmbedding]
+    [vectorIndex, ensureVectorIndex, getQueryEmbedding]
   )
 
   const toggleTag = useCallback((tag: string) => {
@@ -682,8 +665,12 @@ export default function App() {
           aria-pressed={smartMode}
           title="Semantic search"
           onClick={() => {
-            setSmartMode((current) => !current)
+            const next = !smartMode
+            setSmartMode(next)
             setRecommendResults([])
+            // Turning Smart search on is a clear intent signal, so the
+            // search index can start downloading before the first query.
+            if (next) void loadSearchIndex()
           }}
         >
           <span dangerouslySetInnerHTML={{ __html: Icon.sparkle }} />
