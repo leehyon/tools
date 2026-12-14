@@ -272,7 +272,10 @@ export default function App() {
   async function load() {
     setLoadState({ status: 'loading' })
     try {
-      const res = await fetch('/data.json', { cache: 'no-store' })
+      // No `cache: 'no-store'` here: it would bypass the Cache-Control that
+      // public/_headers sets for /data.json, sending every visitor to the
+      // origin for the full 163 KB on every page load.
+      const res = await fetch('/data.json')
       if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`)
       const raw = (await res.json()) as unknown
       if (!Array.isArray(raw)) throw new Error('data.json should be an array')
