@@ -1,12 +1,34 @@
 /* ============================================================
-   Tokens — Apple's semantic colors.
+   Tokens — the claude.dev palette.
 
-   The names follow Apple's system color names (color.md ›
-   Specifications › System colors) so the design reads as Apple's
-   system rather than a custom palette. The values are the ones
-   from the apple-design-skill token set; every text pair below
-   is checked against the 4.5:1 floor of accessibility.md › Vision.
+   The colours are the ones from claude.dev: a warm parchment canvas,
+   ivory cards, neutrals that carry a yellow-brown undertone, and the
+   terracotta brand colour for the accent. Every text pair below is
+   checked against the 4.5:1 floor of accessibility.md › Vision.
    ============================================================ */
+/* ------------------------------------------------------------
+   Fonts — self-hosted, the Latin subset only.
+
+   The catalogue carries Latin and Chinese text. Chinese falls back to
+   the system CJK face, and the Latin Extended subset carries no
+   characters the page actually uses, so only the Latin files ship.
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+}
+
 :root {
   color-scheme: light;
 
@@ -43,10 +65,16 @@
   --green: #5c7f52;
 
   /* Typography — the iOS/iPadOS type scale from tokens.md */
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-    sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Inter carries the Latin text; the Chinese summaries fall through to
+     the system CJK face, so it is named explicitly rather than left to
+     the fall-back order. */
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-display: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+    'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+    'SF Mono', Menlo, Consolas, monospace;
 
   --text-title-3: 1.25rem; /* 20 pt */
   --text-headline: 1.0625rem; /* 17 pt */
@@ -172,6 +200,7 @@ select {
 }
 
 .eyebrow {
+  font-family: var(--font-display);
   font-size: var(--text-caption-1);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -242,6 +271,7 @@ select {
 
 .brand h1 {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-headline);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -593,6 +623,7 @@ select {
 
 .panelhead h2 {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-headline);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -734,18 +765,6 @@ select {
   background: var(--label-3);
 }
 
-.tagscale {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-caption-1);
-  line-height: 1.5;
-  color: var(--label-2);
-}
-
-.tagscale b {
-  color: var(--label);
-  font-weight: 500;
-}
-
 /* ============================================================
    Tool list
    ============================================================ */
@@ -765,6 +784,7 @@ select {
 
 .listhead h2 {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-headline);
   font-weight: 600;
   letter-spacing: -0.01em;

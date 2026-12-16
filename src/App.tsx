@@ -352,7 +352,7 @@ export default function App() {
   const hasFilters =
     activeCategory !== '' || activePlatform !== '' || activeTags.length > 0 || query.trim() !== ''
 
-  const topTags = useMemo(() => tagCounts.slice(0, 20), [tagCounts])
+  const topTags = useMemo(() => tagCounts.slice(0, 30), [tagCounts])
   const maxTagCount = tagCounts[0]?.[1] ?? 1
   const maxWeekCount = Math.max(...series.map(([, count]) => count), 1)
 
@@ -624,7 +624,7 @@ export default function App() {
             <div className="panelhead">
               <h2>Tag distribution</h2>
               <span className="sub">
-                top {Math.min(20, tagCounts.length)} of {tagTotal}
+                top {Math.min(30, tagCounts.length)} of {tagTotal}
               </span>
             </div>
             <div className="tagcloud">
@@ -641,11 +641,6 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <p className="tagscale">
-              Chip size maps frequency — <b>{tagCounts[0]?.[0] ?? '—'}</b> is the largest at{' '}
-              {maxTagCount} uses; the smallest here are used {topTags[topTags.length - 1]?.[1] ?? 0}{' '}
-              times.
-            </p>
           </section>
         </div>
 
