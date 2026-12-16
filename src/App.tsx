@@ -73,14 +73,6 @@ function mergeTagCounts(rows: ToolRow[]): Array<[string, number]> {
   return merged
 }
 
-function rawTagCount(rows: ToolRow[]): number {
-  const distinct = new Set<string>()
-  for (const row of rows) {
-    for (const tag of row.tags) distinct.add(tag)
-  }
-  return distinct.size
-}
-
 function weeklyAdditions(rows: ToolRow[]): Array<[string, number]> {
   const counts = new Map<string, number>()
   let latest = ''
@@ -169,7 +161,6 @@ export default function App() {
   const [expanded, setExpanded] = useState<string[]>([])
   const [isDrawerOpen, setDrawerOpen] = useState(false)
   const [isCompact, setCompact] = useState(false)
-  const [tagFilter, setTagFilter] = useState('')
 
   // The top bar mirrors the content column, so it has to know how wide
   // the scrollbar gutter of .main is — that space is reserved even when
@@ -225,9 +216,7 @@ export default function App() {
   const platformGroups = useMemo(() => groupCounts(rows, (row) => row.platforms), [rows])
   const tagCounts = useMemo(() => mergeTagCounts(rows), [rows])
   const tagTotal = tagCounts.length
-  const tagRawTotal = useMemo(() => rawTagCount(rows), [rows])
   const series = useMemo(() => weeklyAdditions(rows), [rows])
-  const weekTotal = useMemo(() => series.reduce((sum, [, count]) => sum + count, 0), [series])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -363,12 +352,6 @@ export default function App() {
   const hasFilters =
     activeCategory !== '' || activePlatform !== '' || activeTags.length > 0 || query.trim() !== ''
 
-  const visibleTags = useMemo(() => {
-    if (!tagFilter.trim()) return tagCounts.slice(0, 24)
-    const needle = tagFilter.trim().toLowerCase()
-    return tagCounts.filter(([tag]) => tag.toLowerCase().includes(needle))
-  }, [tagCounts, tagFilter])
-
   const topTags = useMemo(() => tagCounts.slice(0, 20), [tagCounts])
   const maxTagCount = tagCounts[0]?.[1] ?? 1
   const maxWeekCount = Math.max(...series.map(([, count]) => count), 1)
@@ -408,10 +391,6 @@ export default function App() {
       onClear: clearQuery
     })
   }
-
-  const railTagNote = tagFilter.trim()
-    ? `${visibleTags.length} matching tags (${tagTotal} after merging case-only duplicates).`
-    : `${tagTotal} unique tags, down from ${tagRawTotal} raw — ${tagRawTotal - tagTotal} case-only duplicates merged. Chip size maps frequency.`
 
   return (
     <div className="app">
@@ -558,40 +537,6 @@ export default function App() {
               </button>
             ))}
           </div>
-          <p className="railnote">Counts overlap — a tool can carry several categories and platforms.</p>
-        </div>
-
-        <div className="railgroup">
-          <div className="railtitle">
-            <span className="eyebrow">Tags</span>
-          </div>
-          <input
-            className="tagsearch"
-            type="search"
-            placeholder="Filter tags"
-            aria-label="Filter tags"
-            value={tagFilter}
-            onChange={(event) => setTagFilter(event.target.value)}
-          />
-          <div className="tagcloud">
-            {visibleTags.length > 0 ? (
-              visibleTags.map(([tag, count]) => (
-                <button
-                  key={tag}
-                  className={tagFilter.trim() ? 'tag t3' : `tag ${tagTier(count, maxTagCount)}`}
-                  type="button"
-                  aria-pressed={activeTags.includes(tag)}
-                  onClick={() => toggleTag(tag)}
-                >
-                  {tag}
-                  <span className="n">{count}</span>
-                </button>
-              ))
-            ) : (
-              <span className="eyebrow">No matching tags</span>
-            )}
-          </div>
-          <p className="note">{railTagNote}</p>
         </div>
 
         <div className="raillink">
@@ -636,37 +581,6 @@ export default function App() {
             </div>
           </section>
         ) : null}
-
-        <section className="statstrip" aria-label="Overview">
-          <div className="stat">
-            <div className="k">Tools indexed</div>
-            <div className="v">
-              {rows.length}
-              <small>tools</small>
-            </div>
-          </div>
-          <div className="stat">
-            <div className="k">Added in {WEEK_COUNT} weeks</div>
-            <div className="v accent">
-              {weekTotal}
-              <small>tools</small>
-            </div>
-          </div>
-          <div className="stat">
-            <div className="k">Categories</div>
-            <div className="v">
-              {categoryGroups.length}
-              <small>groups</small>
-            </div>
-          </div>
-          <div className="stat">
-            <div className="k">Tag associations</div>
-            <div className="v">
-              {tagTotal}
-              <small>unique tags</small>
-            </div>
-          </div>
-        </section>
 
         <div className="grid2">
           <section className="panel chartpanel">
