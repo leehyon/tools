@@ -55,6 +55,14 @@
   --radius-row: 8px;
   --radius-panel: 12px;
   --row-pad: 13px;
+
+  /* the filter rail — also the top bar's first column, so the search
+     field can start on the same edge as the content below it */
+  --rail-w: 292px;
+
+  /* horizontal padding of a table cell; the sort control uses the
+     same value so its right edge lines up with the Details button */
+  --cell-pad-x: 14px;
 }
 
 [data-theme='light'] {
@@ -157,20 +165,40 @@ select {
    ============================================================ */
 .app {
   display: grid;
-  grid-template-columns: 268px minmax(0, 1fr);
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
   height: 100vh;
   overflow: hidden;
 }
 
+/* The top bar mirrors the shell grid: the wordmark sits over the
+   filter rail, and the search field starts on the same edge as the
+   content below it. */
 .topbar {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  align-items: center;
+  height: 60px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbarLead {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 20px;
-  height: 60px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.topbarMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* the right inset mirrors the content column, including the scrollbar
+     gutter that .main reserves (--sbw is measured at runtime) */
+  padding: 0 calc(20px + var(--sbw, 0px)) 0 20px;
+  min-width: 0;
 }
 
 .brand {
@@ -275,6 +303,14 @@ select {
 .iconbtn svg {
   width: 15px;
   height: 15px;
+}
+
+/* the sort control shares the action column's right edge with the
+   Details button below it */
+.sortselect {
+  padding: 0 10px;
+  margin-left: auto;
+  margin-right: var(--cell-pad-x);
 }
 
 /* the button label collapses on narrow screens, but its icon must stay */
@@ -514,6 +550,9 @@ select {
    ============================================================ */
 .main {
   overflow-y: auto;
+  /* reserve the scrollbar gutter so the content column keeps a stable
+     width; the top bar compensates for it with --sbw */
+  scrollbar-gutter: stable;
   padding: 20px;
   display: grid;
   /* minmax(0, 1fr) — without the 0 minimum, a grid item's default
@@ -579,6 +618,12 @@ select {
   padding: 18px;
 }
 
+/* the weekly chart's date labels scale with this width, so the chart
+   never spills out of its card */
+.chartpanel {
+  container-type: inline-size;
+}
+
 .panelhead {
   display: flex;
   align-items: baseline;
@@ -629,7 +674,7 @@ select {
 .bars {
   display: flex;
   align-items: flex-end;
-  gap: 7px;
+  gap: clamp(2px, 0.9cqi, 7px);
   height: 132px;
   padding-top: 20px;
   position: relative;
@@ -681,9 +726,26 @@ select {
 
 .bar .d {
   font-family: var(--mono);
-  font-size: 11px;
+  /* the twelve date labels decide how narrow the chart can get, so
+     they scale with the panel width (see .chartpanel) instead of
+     forcing the chart to spill out of its card */
+  font-size: clamp(9px, 2.4cqi, 11px);
   color: var(--text-3);
   white-space: nowrap;
+}
+
+/* below this the labels no longer fit side by side — the full week
+   stays available in the tooltip and in the panel subtitle */
+@container (max-width: 350px) {
+  .bar:nth-child(even) .d {
+    display: none;
+  }
+}
+
+@container (max-width: 230px) {
+  .bar:nth-child(3n) .d {
+    display: none;
+  }
 }
 
 .bar:hover .fill {
@@ -796,7 +858,6 @@ select {
   padding: 0 18px;
   overflow-x: auto;
   min-width: 0;
-  max-width: 100%;
 }
 
 .tooltbl {
@@ -806,8 +867,11 @@ select {
   table-layout: fixed;
   /* A minimum width, so the summary column is never crushed to a few
      pixels — below this the table scrolls horizontally inside
-     .tablewrap instead of collapsing into unreadable slivers. */
-  min-width: 560px;
+     .tablewrap instead of collapsing into unreadable slivers.
+     min() keeps it from forcing a scroll when the column is already
+     narrower, which would push the Details button out of line with
+     the sort control above it. */
+  min-width: min(560px, 100%);
 }
 
 .tooltbl thead th {
@@ -832,7 +896,7 @@ select {
 }
 
 .tooltbl tbody td {
-  padding: var(--row-pad) 14px;
+  padding: var(--row-pad) var(--cell-pad-x);
   border-bottom: 1px solid var(--line-soft);
   vertical-align: top;
   font-size: 14px;
@@ -904,7 +968,9 @@ select {
 .tooltbl .tact {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  /* the button hugs the right edge of its column, so it lines up with
+     the sort control in the list header above */
+  align-items: flex-end;
   gap: 6px;
 }
 
@@ -1101,7 +1167,14 @@ select {
     width: 150px;
   }
 
-  .tooltbl tbody td,
+  :root {
+    --cell-pad-x: 8px;
+  }
+
+  .tooltbl tbody td {
+    padding: 11px var(--cell-pad-x);
+  }
+
   .tooltbl thead th {
     padding: 11px 8px;
   }
@@ -1117,7 +1190,7 @@ select {
     top: 0;
     bottom: 0;
     left: 0;
-    width: 286px;
+    width: var(--rail-w);
     z-index: 30;
     transform: translateX(-100%);
     transition: transform 0.18s ease;
@@ -1140,6 +1213,27 @@ select {
     padding: 14px;
   }
 
+  /* the rail is a drawer here, so the top bar goes back to a single
+     row: wordmark, search field, controls */
+  .topbar {
+    display: flex;
+    gap: 8px;
+    padding: 0 calc(14px + var(--sbw, 0px)) 0 14px;
+  }
+
+  .topbarLead {
+    padding: 0;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .topbarMain {
+    padding: 0;
+    flex: 1 1 auto;
+  }
+
   .searchwrap {
     max-width: none;
     min-width: 0;
@@ -1147,11 +1241,6 @@ select {
 
   .kbd {
     display: none;
-  }
-
-  .topbar {
-    gap: 8px;
-    padding: 0 12px;
   }
 
   .brand {
@@ -1177,6 +1266,12 @@ select {
   /* at 390px the wordmark left the search box only ~145px */
   .brand {
     display: none;
+  }
+
+  /* the stacked row has 2px of side padding, so the sort control needs
+     the same inset to sit on the Details button's right edge */
+  :root {
+    --cell-pad-x: 2px;
   }
 
   .searchwrap input {
@@ -1248,6 +1343,7 @@ select {
   .tooltbl .tact {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
   }
 
   .tooltbl .tname {

@@ -256,6 +256,26 @@ export default function App() {
   const [isCompact, setCompact] = useState(false)
   const [tagFilter, setTagFilter] = useState('')
 
+  // The top bar mirrors the content column, so it has to know how wide
+  // the scrollbar gutter of .main is — that space is reserved even when
+  // the content is short enough not to scroll.
+  const mainRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = mainRef.current
+    if (!el) return
+
+    const update = () => {
+      const gutter = el.offsetWidth - el.clientWidth
+      document.documentElement.style.setProperty('--sbw', `${gutter}px`)
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   // Smart search used to fire on every keystroke, which meant one
   // embedding request per character. Debounce it and drop stale
   // responses so a slow earlier request cannot overwrite a newer one.
@@ -616,105 +636,109 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <button
-          className="iconbtn drawerbtn"
-          type="button"
-          aria-label="Open filters"
-          onClick={() => setDrawerOpen(true)}
-        >
-          <span dangerouslySetInnerHTML={{ __html: Icon.menu }} />
-        </button>
+        <div className="topbarLead">
+          <button
+            className="iconbtn drawerbtn"
+            type="button"
+            aria-label="Open filters"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <span dangerouslySetInnerHTML={{ __html: Icon.menu }} />
+          </button>
 
-        <div className="brand">
-          <h1>What I Use</h1>
-          <span>tools.kohsruhe.com</span>
+          <div className="brand">
+            <h1>What I Use</h1>
+            <span>tools.kohsruhe.com</span>
+          </div>
         </div>
 
-        <div className="searchwrap">
-          <span dangerouslySetInnerHTML={{ __html: Icon.search }} />
-          <input
-            id="q"
-            type="search"
-            placeholder={smartMode ? 'Describe what you need…' : 'Search tools…'}
-            aria-label="Search tools"
-            value={query}
-            onChange={(event) => {
-              const value = event.target.value
-              setQuery(value)
-              setPage(1)
+        <div className="topbarMain">
+          <div className="searchwrap">
+            <span dangerouslySetInnerHTML={{ __html: Icon.search }} />
+            <input
+              id="q"
+              type="search"
+              placeholder={smartMode ? 'Describe what you need…' : 'Search tools…'}
+              aria-label="Search tools"
+              value={query}
+              onChange={(event) => {
+                const value = event.target.value
+                setQuery(value)
+                setPage(1)
 
+                if (searchTimerRef.current !== null) {
+                  window.clearTimeout(searchTimerRef.current)
+                  searchTimerRef.current = null
+                }
+                searchSeqRef.current += 1
+                setIsSearching(false)
+
+                if (!smartMode) return
+
+                if (!value.trim()) {
+                  setRecommendResults([])
+                  return
+                }
+
+                searchTimerRef.current = window.setTimeout(() => {
+                  searchTimerRef.current = null
+                  void handleSmartSearch(value)
+                }, 300)
+              }}
+            />
+            <span className="kbd">/</span>
+          </div>
+
+          <div className="spacer" />
+
+          <button
+            className="iconbtn"
+            id="smartBtn"
+            type="button"
+            aria-pressed={smartMode}
+            title="Semantic search"
+            onClick={() => {
+              const next = !smartMode
               if (searchTimerRef.current !== null) {
                 window.clearTimeout(searchTimerRef.current)
                 searchTimerRef.current = null
               }
               searchSeqRef.current += 1
               setIsSearching(false)
-
-              if (!smartMode) return
-
-              if (!value.trim()) {
-                setRecommendResults([])
-                return
-              }
-
-              searchTimerRef.current = window.setTimeout(() => {
-                searchTimerRef.current = null
-                void handleSmartSearch(value)
-              }, 300)
+              setSmartMode(next)
+              setRecommendResults([])
+              // Turning Smart search on is a clear intent signal, so the
+              // search index can start downloading before the first query.
+              if (next) void loadSearchIndex()
             }}
-          />
-          <span className="kbd">/</span>
+          >
+            <span dangerouslySetInnerHTML={{ __html: Icon.sparkle }} />
+            <span className="btnlabel">Smart search</span>
+          </button>
+
+          <button
+            className="iconbtn"
+            id="densityBtn"
+            type="button"
+            aria-pressed={isCompact}
+            title="Compact density"
+            onClick={() => setCompact((current) => !current)}
+          >
+            <span dangerouslySetInnerHTML={{ __html: Icon.rows }} />
+          </button>
+
+          <button
+            className="iconbtn"
+            id="themeBtn"
+            type="button"
+            aria-label="Toggle light and dark"
+            title="Toggle light and dark"
+            onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+          >
+            <span dangerouslySetInnerHTML={{ __html: Icon.moon }} />
+            <span dangerouslySetInnerHTML={{ __html: Icon.sun }} />
+          </button>
         </div>
-
-        <div className="spacer" />
-
-        <button
-          className="iconbtn"
-          id="smartBtn"
-          type="button"
-          aria-pressed={smartMode}
-          title="Semantic search"
-          onClick={() => {
-            const next = !smartMode
-            if (searchTimerRef.current !== null) {
-              window.clearTimeout(searchTimerRef.current)
-              searchTimerRef.current = null
-            }
-            searchSeqRef.current += 1
-            setIsSearching(false)
-            setSmartMode(next)
-            setRecommendResults([])
-            // Turning Smart search on is a clear intent signal, so the
-            // search index can start downloading before the first query.
-            if (next) void loadSearchIndex()
-          }}
-        >
-          <span dangerouslySetInnerHTML={{ __html: Icon.sparkle }} />
-          <span className="btnlabel">Smart search</span>
-        </button>
-
-        <button
-          className="iconbtn"
-          id="densityBtn"
-          type="button"
-          aria-pressed={isCompact}
-          title="Compact density"
-          onClick={() => setCompact((current) => !current)}
-        >
-          <span dangerouslySetInnerHTML={{ __html: Icon.rows }} />
-        </button>
-
-        <button
-          className="iconbtn"
-          id="themeBtn"
-          type="button"
-          aria-label="Toggle light and dark"
-          title="Toggle light and dark"
-          onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-        >
-          <span dangerouslySetInnerHTML={{ __html: Icon.moon }} />
-          <span dangerouslySetInnerHTML={{ __html: Icon.sun }} />
-        </button>
       </header>
 
       <aside className={isDrawerOpen ? 'rail open' : 'rail'} id="rail">
@@ -833,7 +857,7 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main">
+      <main className="main" ref={mainRef}>
         <div
           className={isDrawerOpen ? 'scrim show' : 'scrim'}
           id="scrim"
@@ -886,7 +910,7 @@ export default function App() {
         </section>
 
         <div className="grid2">
-          <section className="panel">
+          <section className="panel chartpanel">
             <div className="panelhead">
               <h2>Weekly additions</h2>
               <span className="sub">
@@ -968,11 +992,9 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <div style={{ flex: '1 1 auto' }} />
             <select
-              className="iconbtn"
+              className="iconbtn sortselect"
               aria-label="Sort"
-              style={{ padding: '0 10px' }}
               value={sortKey}
               onChange={(event) => setSortKey(event.target.value as SortKey)}
             >
