@@ -228,6 +228,11 @@ select {
 .app {
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  /* The bar keeps its own height and the content column takes the rest.
+     Without an explicit row the leftover space is handed to the bar, so
+     filtering down to a handful of tools stretched it into a tall band
+     of empty space above and below the controls. */
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -775,10 +780,14 @@ select {
    Tool list
    ============================================================ */
 .listhead {
+  /* A single non-wrapping row: the title and the sort control keep their
+     width, and the count and the chips share what is left. A wrapping row
+     would push the sort control onto a second line the moment a filter
+     chip appeared, which grew the header by a whole row. */
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--space-3);
-  flex-wrap: wrap;
   padding-bottom: var(--space-3);
   border-bottom: 0.5px solid var(--separator);
   /* the header shares the table's horizontal bleed, so the sort control
@@ -794,6 +803,20 @@ select {
   font-size: var(--text-headline);
   font-weight: 600;
   letter-spacing: -0.01em;
+  /* the title is a fixed string: it keeps its width and stays on one
+     line, so the row never grows a second line of text */
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.listhead .count {
+  /* the count gives up its space first: it is the least important part
+     of the header, so it shortens before the chips do */
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .count {
@@ -804,11 +827,26 @@ select {
 
 .activechips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  /* The chips are a run of removable pills, not a paragraph: they keep
+     their height and never break across lines. When the row is too
+     narrow they scroll sideways instead of pushing the sort control
+     onto its own line. */
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.activechips::-webkit-scrollbar {
+  display: none;
 }
 
 .chip {
+  /* the chip keeps its full width: the container scrolls sideways rather
+     than cutting the label or the remove button off */
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -822,6 +860,7 @@ select {
 }
 
 .chip svg {
+  flex: none;
   width: 11px;
   height: 11px;
 }
@@ -837,6 +876,9 @@ select {
   padding: 2px;
   border-radius: 9px;
   background: var(--segment-track);
+  /* the sort control is a fixed set of options: it keeps its width and
+     stays on one line, so the chips give up their space instead */
+  flex: 0 0 auto;
   margin-left: auto;
 }
 
@@ -1321,12 +1363,31 @@ select {
     padding-right: 36px;
   }
 
-  .segmented {
-    margin-left: 0;
-  }
-
   .segmentedIcon {
     display: none;
+  }
+
+  /* ------------------------------------------------------------
+     On a phone the header cannot hold the title, the count, the
+     chips and the sort control on one line. The chips and the sort
+     control each take a row of their own, which keeps every element
+     readable and keeps the reading order the same as the markup.
+     ------------------------------------------------------------ */
+  .listhead {
+    flex-wrap: wrap;
+  }
+
+  .activechips:not(:empty) {
+    /* the chips take a row of their own, so the label is never cut off */
+    flex: 1 0 100%;
+  }
+
+  .segmented {
+    /* the sort control takes a row of its own, so it stays fully
+       readable instead of being squeezed next to the title */
+    flex: 1 0 100%;
+    justify-content: flex-end;
+    margin-left: 0;
   }
 
   /* ------------------------------------------------------------
