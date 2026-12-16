@@ -105,7 +105,9 @@
   --dur-fast: 0.15s;
 
   --row-pad: 13px;
-  --rail-w: 280px;
+  /* Wide enough for the longest category name, "Knowledge Management",
+     to sit on one line with room to spare. */
+  --rail-w: 300px;
   --cell-pad-x: 14px;
 }
 
@@ -484,7 +486,11 @@ select {
 .facet .label {
   flex: 1 1 auto;
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* The label sits on one line. A name too long for the rail is
+     shortened rather than broken across two lines. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   line-height: 1.35;
   padding: 2px 0;
 }
