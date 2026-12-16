@@ -87,4 +87,31 @@ describe('build-site-data', () => {
     const after = runBuild(writeCatalogue(reduced))
     expect(after.index.tools.map((tool: { name: string }) => tool.name)).not.toContain('Beta')
   })
+
+  it('leaves the index untouched when the catalogue did not change', () => {
+    // A generation timestamp that changes on every run would make each
+    // deploy produce a commit even when there is nothing new to publish.
+    const repo = path.join(workdir, 'repo')
+    fs.mkdirSync(path.join(repo, 'public'), { recursive: true })
+    fs.mkdirSync(path.join(repo, 'scripts'), { recursive: true })
+    fs.copyFileSync(SCRIPT, path.join(repo, 'scripts', 'build-site-data.mjs'))
+
+    const catalogueFile = writeCatalogue(CATALOGUE)
+    const run = () =>
+      execFileSync(
+        process.execPath,
+        [path.join(repo, 'scripts', 'build-site-data.mjs'), catalogueFile],
+        { cwd: repo, encoding: 'utf-8' }
+      )
+
+    run()
+    const first = fs.readFileSync(path.join(repo, 'public', 'searchIndex.json'), 'utf-8')
+
+    // A second run with the same catalogue must not rewrite the file.
+    const output = run()
+    const second = fs.readFileSync(path.join(repo, 'public', 'searchIndex.json'), 'utf-8')
+
+    expect(second).toBe(first)
+    expect(output).toContain('unchanged')
+  })
 })

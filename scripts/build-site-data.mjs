@@ -65,6 +65,37 @@ function writeIfChanged(file, content) {
   return true
 }
 
+// The generation timestamp must not make the file differ on every run,
+// otherwise every deploy produces a commit even when nothing changed.
+// It is only refreshed when the content actually changes.
+function writeIndex(file, tools) {
+  const existing = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf-8'))
+    : null
+
+  const unchanged =
+    existing !== null &&
+    JSON.stringify(existing.tools) === JSON.stringify(tools) &&
+    existing.version === 2
+
+  if (unchanged) {
+    log(`${path.relative(ROOT_DIR, file)} unchanged`)
+    return false
+  }
+
+  const content =
+    JSON.stringify(
+      { version: 2, generatedAt: new Date().toISOString(), tools },
+      null,
+      2
+    ) + '\n'
+  fs.writeFileSync(file, content, 'utf-8')
+  log(
+    `wrote ${path.relative(ROOT_DIR, file)}: ${Buffer.byteLength(content)} bytes`
+  )
+  return true
+}
+
 function main() {
   const entries = readCatalogue()
 
@@ -93,13 +124,7 @@ function main() {
   const dataContent = JSON.stringify(catalogue, null, 2) + '\n'
   if (writeIfChanged(DATA_FILE, dataContent)) changed.push('data.json')
 
-  const indexContent =
-    JSON.stringify(
-      { version: 2, generatedAt: new Date().toISOString(), tools },
-      null,
-      2
-    ) + '\n'
-  if (writeIfChanged(INDEX_FILE, indexContent)) changed.push('searchIndex.json')
+  if (writeIndex(INDEX_FILE, tools)) changed.push('searchIndex.json')
 
   if (changed.length === 0) {
     log(`nothing changed (${entries.length} tools)`)
