@@ -10,37 +10,37 @@
 :root {
   color-scheme: light;
 
-  /* Backgrounds */
-  --bg: #ffffff; /* systemBackground */
-  --bg-grouped: #f2f2f7; /* systemGroupedBackground */
-  --bg-cell: #ffffff; /* secondarySystemGroupedBackground */
+  /* Backgrounds — the warm parchment canvas of claude.dev */
+  --bg: #ffffff; /* Pure White */
+  --bg-grouped: #f5f4ed; /* Parchment, the page canvas */
+  --bg-cell: #faf9f5; /* Ivory, the card surface */
   --bg-elevated: #ffffff;
 
-  /* Text */
-  --label: #000000;
-  /* 0.82 rather than Apple's 0.73: secondary text also sits on the
-     fill-tinted hover layer over the grouped background, where 0.73
-     falls below the 4.5:1 floor. */
-  --label-2: rgba(60, 60, 67, 0.82);
-  --label-3: rgba(60, 60, 67, 0.55);
-  --placeholder: rgba(60, 60, 67, 0.76);
+  /* Text — every gray carries a yellow-brown undertone */
+  --label: #141413; /* Anthropic Near Black */
+  --label-2: #5e5d59; /* Olive Gray */
+  --label-3: #87867f; /* Stone Gray */
+  --placeholder: rgba(94, 93, 89, 0.94);
 
   /* Fills and separators */
-  --fill: rgba(120, 120, 128, 0.2);
-  --fill-2: rgba(120, 120, 128, 0.12);
-  --separator: rgba(60, 60, 67, 0.29);
+  --fill: rgba(20, 20, 19, 0.1);
+  --fill-2: rgba(20, 20, 19, 0.05);
+  --separator: #e2e0d4; /* Border Warm, kept visible enough for row rules */
 
-  /* Accent */
-  --accent: #007aff;
-  --accent-fill: #0071ec; /* white text on this reaches 4.5:1 */
-  --accent-text: #0062ce; /* accent text on light backgrounds */
+  /* Accent — the terracotta brand. The brand color is too light for
+     body text and for white text on top of it, so the darker variants
+     carry the text. */
+  --accent: #c96442; /* Terracotta Brand */
+  --accent-fill: #ad5639; /* white text on this reaches 4.5:1 */
+  --accent-text: #9d4e33; /* accent text on light backgrounds */
+  --on-accent: #ffffff;
 
   /* Segmented control */
-  --segment-track: rgba(118, 118, 128, 0.12);
-  --segment-selected: #ffffff;
+  --segment-track: rgba(20, 20, 19, 0.08);
+  --segment-selected: #faf9f5;
 
-  --red: #ff3b30;
-  --green: #34c759;
+  --red: #b53333; /* Error Crimson */
+  --green: #5c7f52;
 
   /* Typography — the iOS/iPadOS type scale from tokens.md */
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
@@ -84,29 +84,34 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #000000;
-  --bg-grouped: #000000;
-  --bg-cell: #1c1c1e;
-  --bg-elevated: #1c1c1e;
+  --bg: #141413;
+  --bg-grouped: #141413; /* Deep Dark, the page canvas */
+  --bg-cell: #30302e; /* Dark Surface, the card surface */
+  --bg-elevated: #30302e;
 
-  --label: #ffffff;
-  --label-2: rgba(235, 235, 245, 0.72);
-  --label-3: rgba(235, 235, 245, 0.55);
-  --placeholder: rgba(235, 235, 245, 0.6);
+  --label: #faf9f5; /* Ivory */
+  --label-2: #b0aea5; /* Warm Silver */
+  --label-3: #9d9c95; /* Stone Gray, lifted for the chart labels */
+  --placeholder: #b0aea5;
 
-  --fill: rgba(120, 120, 128, 0.36);
-  --fill-2: rgba(120, 120, 128, 0.24);
-  --separator: rgba(84, 84, 88, 0.6);
+  --fill: rgba(250, 249, 245, 0.12);
+  --fill-2: rgba(250, 249, 245, 0.06);
+  /* Lighter than the card surface, otherwise the borders of a card on
+     the canvas are invisible. */
+  --separator: #424240;
 
-  --accent: #0a84ff;
-  --accent-fill: #0974df;
-  --accent-text: #3f9eff;
+  /* On the dark canvas the brand coral carries dark text rather than
+     white, which keeps the contrast well above the floor. */
+  --accent: #d97757; /* Coral Accent */
+  --accent-fill: #d97757;
+  --accent-text: #e67e5c;
+  --on-accent: #141413;
 
-  --segment-track: rgba(118, 118, 128, 0.24);
-  --segment-selected: #636366;
+  --segment-track: rgba(250, 249, 245, 0.1);
+  --segment-selected: #3d3d3a; /* Dark Warm */
 
-  --red: #ff453a;
-  --green: #30d158;
+  --red: #e56b5f;
+  --green: #7ba36a;
 }
 
 * {
@@ -423,15 +428,15 @@ select {
 }
 
 .facet[aria-pressed='true'] {
-  /* --accent-fill, not --accent: the system blue only reaches 4.02:1
-     with white text, the fill variant reaches 4.59:1. */
+  /* --accent-fill, not --accent: the brand color is too light to carry
+     text on top of it, the fill variant passes the contrast floor. */
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 500;
 }
 
 .facet[aria-pressed='true'] .count {
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .facet svg {
@@ -442,7 +447,7 @@ select {
 }
 
 .facet[aria-pressed='true'] svg {
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 /* wrap instead of truncating "Knowledge Management" */
@@ -490,7 +495,7 @@ select {
 .tag[aria-pressed='true'] {
   background: var(--accent-fill);
   border-color: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 500;
 }
 
@@ -501,7 +506,7 @@ select {
 }
 
 .tag[aria-pressed='true'] .n {
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 /* Frequency is encoded in the chip's own weight */
@@ -1011,7 +1016,7 @@ select {
 
 .rowbtn.primary:hover {
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 /* the disclosure chevron turns when the row is open */

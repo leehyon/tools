@@ -124,9 +124,9 @@ const PAIRS = [
   { fg: '--placeholder', bg: ['--bg-cell', '--fill-2'], where: '.tagsearch::placeholder' },
   { fg: '--accent-text', bg: ['--bg-cell'], where: '.chip, .rowbtn.primary, .loadmore:hover' },
   { fg: '--accent-text', bg: ['--bg-grouped'], where: '.recommendcard .h a:hover' },
-  { fg: '#ffffff', bg: ['--accent-fill'], where: '.facet[aria-pressed], .tag[aria-pressed]' },
-  { fg: '#ffffff', bg: ['--accent-fill'], where: '.facet[aria-pressed] .count, .tag[aria-pressed] .n' },
-  { fg: '#ffffff', bg: ['--accent-fill'], where: '.rowbtn.primary:hover' }
+  { fg: '--on-accent', bg: ['--accent-fill'], where: '.facet[aria-pressed], .tag[aria-pressed]' },
+  { fg: '--on-accent', bg: ['--accent-fill'], where: '.facet[aria-pressed] .count, .tag[aria-pressed] .n' },
+  { fg: '--on-accent', bg: ['--accent-fill'], where: '.rowbtn.primary:hover' }
 ]
 
 let failures = 0
