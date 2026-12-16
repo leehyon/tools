@@ -407,8 +407,8 @@ export default function App() {
           </button>
 
           <div className="brand">
+            <span className="brandmark" aria-hidden="true">{'╭───╮\n│ > │\n╰───╯'}</span>
             <h1>What I Use</h1>
-            <span>tools.kohsruhe.com</span>
           </div>
         </div>
 

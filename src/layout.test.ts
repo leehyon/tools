@@ -31,6 +31,15 @@ describe('app shell', () => {
   })
 })
 
+describe('brand', () => {
+  it('keeps the ASCII mark from shrinking beside the wordmark', () => {
+    const mark = ruleBody('.brandmark')
+    expect(mark).toMatch(/flex:\s*none/)
+    expect(mark).toMatch(/white-space:\s*pre/)
+    expect(ruleBody('.brand')).toMatch(/align-items:\s*center/)
+  })
+})
+
 describe('sidebar footer', () => {
   it('scrolls the filter groups so the footer links stay pinned to the bottom', () => {
     const rail = ruleBody('.rail')

@@ -271,9 +271,23 @@ select {
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 11px;
   min-width: 0;
+}
+
+/* ASCII prompt mark: a 3x3 box-drawn frame with a shell prompt inside,
+   in the brand accent. Drawn as monospace text rather than an SVG so it
+   keeps the terminal feel of the wordmark. */
+.brandmark {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--accent-text);
+  user-select: none;
 }
 
 .brand h1 {
@@ -582,7 +596,9 @@ select {
   display: flex;
   gap: var(--space-2);
   justify-content: center;
-  padding: var(--space-3) var(--space-3) var(--space-4);
+  /* Compact bar: the 34px icon hit targets supply the height, so the
+     padding only adds a little air around them. */
+  padding: var(--space-1) var(--space-3) calc(var(--space-1) + 2px);
   border-top: 0.5px solid var(--separator);
 }
 
@@ -1347,10 +1363,6 @@ select {
 
   .brand h1 {
     font-size: var(--text-body);
-  }
-
-  .brand span {
-    display: none;
   }
 
   #densityBtn {
