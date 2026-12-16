@@ -424,8 +424,19 @@ select {
 .rail {
   background: var(--bg-grouped);
   border-right: 0.5px solid var(--separator);
+  /* The filter groups scroll independently so the footer links stay
+     pinned to the bottom of the viewport, whatever the number of
+     filters above them. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.railscroll {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-3) var(--space-8);
+  padding: var(--space-4) var(--space-3) var(--space-4);
 }
 
 .railgroup + .railgroup {
@@ -567,11 +578,11 @@ select {
 }
 
 .raillink {
+  flex: none;
   display: flex;
   gap: var(--space-2);
   justify-content: center;
-  padding-top: var(--space-4);
-  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-4);
   border-top: 0.5px solid var(--separator);
 }
 

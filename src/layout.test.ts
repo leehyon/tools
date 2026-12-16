@@ -31,6 +31,19 @@ describe('app shell', () => {
   })
 })
 
+describe('sidebar footer', () => {
+  it('scrolls the filter groups so the footer links stay pinned to the bottom', () => {
+    const rail = ruleBody('.rail')
+    expect(rail).toMatch(/display:\s*flex/)
+    expect(rail).toMatch(/flex-direction:\s*column/)
+    expect(rail).toMatch(/overflow:\s*hidden/)
+    const scroll = ruleBody('.railscroll')
+    expect(scroll).toMatch(/min-height:\s*0/)
+    expect(scroll).toMatch(/overflow-y:\s*auto/)
+    expect(ruleBody('.raillink')).toMatch(/flex:\s*none/)
+  })
+})
+
 describe('tool list header', () => {
   it('keeps the header on a single row so the sort control never wraps away', () => {
     expect(ruleBody('.listhead')).toMatch(/flex-wrap:\s*nowrap/)

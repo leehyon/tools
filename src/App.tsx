@@ -482,62 +482,64 @@ export default function App() {
       </header>
 
       <aside className={isDrawerOpen ? 'rail open' : 'rail'} id="rail">
-        <div className="railgroup">
-          <div className="railtitle">
-            <span className="eyebrow">All tools</span>
+        <div className="railscroll">
+          <div className="railgroup">
+            <div className="railtitle">
+              <span className="eyebrow">All tools</span>
+            </div>
+            <button className="facet" type="button" onClick={clearAll} aria-pressed={!hasFilters}>
+              <GridIcon size={14} />
+              <span className="label">All tools</span>
+              <span className="count">{rows.length}</span>
+            </button>
           </div>
-          <button className="facet" type="button" onClick={clearAll} aria-pressed={!hasFilters}>
-            <GridIcon size={14} />
-            <span className="label">All tools</span>
-            <span className="count">{rows.length}</span>
-          </button>
-        </div>
 
-        <div className="railgroup">
-          <div className="railtitle">
-            <span className="eyebrow">Category</span>
+          <div className="railgroup">
+            <div className="railtitle">
+              <span className="eyebrow">Category</span>
+            </div>
+            <div>
+              {categoryGroups.map(([category, count]) => (
+                <button
+                  key={category}
+                  className="facet"
+                  type="button"
+                  aria-pressed={activeCategory === category}
+                  onClick={() => {
+                    setActiveCategory((current) => (current === category ? '' : category))
+                    setPage(1)
+                  }}
+                >
+                  <CategoryIcon category={category} size={14} />
+                  <span className="label">{category}</span>
+                  <span className="count">{count}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <div>
-            {categoryGroups.map(([category, count]) => (
-              <button
-                key={category}
-                className="facet"
-                type="button"
-                aria-pressed={activeCategory === category}
-                onClick={() => {
-                  setActiveCategory((current) => (current === category ? '' : category))
-                  setPage(1)
-                }}
-              >
-                <CategoryIcon category={category} size={14} />
-                <span className="label">{category}</span>
-                <span className="count">{count}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
-        <div className="railgroup">
-          <div className="railtitle">
-            <span className="eyebrow">Platform</span>
-          </div>
-          <div>
-            {platformGroups.map(([platform, count]) => (
-              <button
-                key={platform}
-                className="facet"
-                type="button"
-                aria-pressed={activePlatform === platform}
-                onClick={() => {
-                  setActivePlatform((current) => (current === platform ? '' : platform))
-                  setPage(1)
-                }}
-              >
-                <PlatformIcon platform={platform} size={14} />
-                <span className="label">{platform}</span>
-                <span className="count">{count}</span>
-              </button>
-            ))}
+          <div className="railgroup">
+            <div className="railtitle">
+              <span className="eyebrow">Platform</span>
+            </div>
+            <div>
+              {platformGroups.map(([platform, count]) => (
+                <button
+                  key={platform}
+                  className="facet"
+                  type="button"
+                  aria-pressed={activePlatform === platform}
+                  onClick={() => {
+                    setActivePlatform((current) => (current === platform ? '' : platform))
+                    setPage(1)
+                  }}
+                >
+                  <PlatformIcon platform={platform} size={14} />
+                  <span className="label">{platform}</span>
+                  <span className="count">{count}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
