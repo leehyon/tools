@@ -5,6 +5,23 @@ export function normalizeArray(value: unknown): string[] {
   return value.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean)
 }
 
+// The platforms the catalogue knows about. A value outside this set is
+// dropped, so the sidebar facet only ever lists known platforms. The list
+// mirrors the vocabulary in the guide pipeline, so a cached copy of the
+// catalogue cannot show a platform the catalogue no longer carries.
+const KNOWN_PLATFORMS = new Set([
+  'Mac',
+  'Windows',
+  'Linux',
+  'Web',
+  'Browser Extension',
+  'Android',
+  'iOS',
+  'Docker',
+  'CLI',
+  'Node.js'
+])
+
 function normalizePlatformName(value: string): string {
   const v = value.trim()
   const lower = v.toLowerCase()
@@ -15,8 +32,13 @@ function normalizePlatformName(value: string): string {
   if (lower === 'web' || lower === 'browser') return 'Web'
   if (lower === 'ios') return 'iOS'
   if (lower === 'android') return 'Android'
+  if (lower === 'browser extension' || lower === 'chrome extension') return 'Browser Extension'
+  if (lower === 'docker') return 'Docker'
+  if (lower === 'cli' || lower === 'command line') return 'CLI'
+  if (lower === 'node.js' || lower === 'nodejs' || lower === 'node') return 'Node.js'
 
-  return v
+  // An unknown spelling is kept only if it is one of the known platforms.
+  return KNOWN_PLATFORMS.has(v) ? v : ''
 }
 
 function normalizePlatforms(values: string[]): string[] {

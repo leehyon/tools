@@ -6,6 +6,7 @@ import { loadSearchIndex, toScenarioLookup } from './searchIndex'
 import type { SearchIndex } from './searchIndex'
 import {
   CategoryIcon,
+  PlatformIcon,
   ChevronDownIcon,
   CloseIcon,
   ExternalLinkIcon,
@@ -532,6 +533,7 @@ export default function App() {
                   setPage(1)
                 }}
               >
+                <PlatformIcon platform={platform} size={14} />
                 <span className="label">{platform}</span>
                 <span className="count">{count}</span>
               </button>

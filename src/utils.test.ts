@@ -32,6 +32,21 @@ describe('normalizeTool', () => {
     const tool = normalizeTool({ name: 'A', url: 'https://a.test', platform: ['Mac', 'MAC'] })
     expect(tool?.Platform).toEqual(['Mac'])
   })
+
+  it('drops platforms that are not in the known vocabulary', () => {
+    const tool = normalizeTool({
+      name: 'A',
+      url: 'https://a.test',
+      platform: ['Mac', 'FreeBSD', 'NetBSD', 'BSD', 'OpenBSD', 'Plan9']
+    })
+    expect(tool?.Platform).toEqual(['Mac'])
+  })
+
+  it('keeps every platform the catalogue knows about', () => {
+    const known = ['Mac', 'Windows', 'Linux', 'Web', 'Browser Extension', 'Android', 'iOS', 'Docker', 'CLI', 'Node.js']
+    const tool = normalizeTool({ name: 'A', url: 'https://a.test', platform: known })
+    expect(tool?.Platform).toEqual(known)
+  })
 })
 
 describe('safeUrl', () => {

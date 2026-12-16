@@ -264,6 +264,150 @@ export function GridIcon(props: IconProps) {
   )
 }
 
+/* ---------- platform symbols ---------- */
+
+/* An apple, the mark the Mac platform is known by. */
+export function AppleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 8.5c-1.4-1.9-3.4-2.4-4.8-1.9C4.4 7.3 3 9.9 3 13.4c0 4.3 2.4 8.6 4.9 8.6 1.3 0 2-.9 4.1-.9s2.8.9 4.1.9c2.5 0 4.9-4.3 4.9-8.6 0-3.5-1.4-6.1-4.2-6.8-1.4-.5-3.4 0-4.8 1.9Z" />
+      <path d="M12 6.5c0-1.9 1.4-3.5 3.3-3.7" />
+    </Icon>
+  )
+}
+
+/* A penguin, the mark the Linux platform is known by.
+   Filled rather than outlined: at the 14 px the sidebar uses, a stroke
+   outline loses its interior detail and reads as a blob. Two details do
+   the work at that size — the beak juts out to one side, and the body
+   flares out at the bottom. Without them the shape reads as a person. */
+export function PenguinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        stroke="none"
+        d="M9.4 2.6a3.1 3.1 0 0 0-.3 6.1c-3.4 1.4-5.6 4.9-5.6 9.3 0 3.8 2.9 6.4 8.5 6.4s8.5-2.6 8.5-6.4c0-4.4-2.2-7.9-5.6-9.3a3.1 3.1 0 0 0-.3-6.1Z M11 5.9h3.2v1.3H11Z M12.2 6.2l3.5 1.3-3.5 1.3Z M11.3 15.9c-2.1 0-3.5-1.6-3.5-4.1 0-2.9 1.6-4.9 4.6-4.9s4.6 2 4.6 4.9c0 2.5-1.4 4.1-3.5 4.1Z"
+      />
+    </Icon>
+  )
+}
+
+/* A window split into panes, the shape a desktop platform is drawn in. */
+export function WindowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="1.5" />
+      <path d="M12 4v16" />
+      <path d="M3 12h18" />
+    </Icon>
+  )
+}
+
+/* A shell prompt, the shape a console platform arrives on. */
+export function TerminalIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m4 17 6-6-6-6" />
+      <path d="M12 19h8" />
+    </Icon>
+  )
+}
+
+/* A terminal in a frame, for a tool that is itself a command line. */
+export function SquareTerminalIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="m7 9 3 3-3 3" />
+      <path d="M13 15h4" />
+    </Icon>
+  )
+}
+
+/* A puzzle piece, the shape a browser extension is installed as. */
+export function PuzzleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 5h6a2 2 0 0 1 4 0h6v6a2 2 0 0 0 0 4v4h-6a2 2 0 0 1-4 0H4Z" />
+    </Icon>
+  )
+}
+
+/* A robot head, the shape an Android platform is drawn as. */
+export function BotIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="8" width="16" height="12" rx="3" />
+      <path d="M12 8V4" />
+      <path d="M8.5 14h.01" />
+      <path d="M15.5 14h.01" />
+    </Icon>
+  )
+}
+
+/* A handset, the shape a mobile platform arrives on. */
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="5" y="2" width="14" height="20" rx="2.5" />
+      <path d="M12 18h.01" />
+    </Icon>
+  )
+}
+
+/* A package, the shape a container platform ships in. */
+export function BoxIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
+    </Icon>
+  )
+}
+
+/* The Node.js mark: a hexagon with the letter in the middle.
+   Outlined rather than solid: a filled hexagon is the only dark mass in
+   a set of monoline icons, and at the 14 px the sidebar uses the
+   knocked-out letter collapses into a slash. The outlined hexagon keeps
+   the letter legible and the weight even with its neighbours. */
+export function HexagonIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 2 21 7v10l-9 5-9-5V7Z" strokeWidth="2.6" />
+      <path d="M9.4 16.4V8.2l5.2 8.2V8.2" strokeWidth="2.4" />
+    </Icon>
+  )
+}
+
+// The symbol that represents a platform in the sidebar. Each platform gets
+// its own, so the icon carries meaning (sidebars.md › Best practices:
+// icons should serve a clear purpose).
+const PLATFORM_ICONS: Array<[string[], (props: IconProps) => JSX.Element]> = [
+  [['mac'], AppleIcon],
+  [['windows'], WindowIcon],
+  [['linux'], PenguinIcon],
+  [['web'], GlobeIcon],
+  [['browser extension', 'extension'], PuzzleIcon],
+  [['android'], BotIcon],
+  [['ios'], PhoneIcon],
+  [['docker', 'container'], BoxIcon],
+  [['cli', 'command line', 'terminal'], SquareTerminalIcon],
+  [['node'], HexagonIcon]
+]
+
+export function PlatformIcon({ platform, ...props }: IconProps & { platform: string }) {
+  const lower = platform.toLowerCase()
+  for (const [keywords, Component] of PLATFORM_ICONS) {
+    if (keywords.some((keyword) => lower.includes(keyword))) {
+      return <Component {...props} />
+    }
+  }
+  return <GlobeIcon {...props} />
+}
+
 // The symbol that represents a category in the sidebar. Each category
 // gets its own, so the icon carries meaning (sidebars.md › Best
 // practices: icons should serve a clear purpose).
