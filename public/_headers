@@ -10,23 +10,15 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# The catalogue and its derived indexes change when the sync workflow runs.
-# They are not content-hashed, so they must be revalidated rather than
-# cached forever — but a short max-age still keeps the origin quiet
-# between syncs.
+# The catalogue changes when the upstream sync workflow runs. It is not
+# content-hashed, so it must be revalidated rather than cached forever —
+# but a short max-age still keeps the origin quiet between syncs.
 /data.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
+# The search index is derived from the catalogue and changes with it. It
+# is fetched lazily, so it is only downloaded by visitors who search.
 /searchIndex.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/embeddings.bin
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/embeddings.meta.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 # The HTML shell references hashed assets, so it must not be cached long.

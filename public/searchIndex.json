@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T05:13:43.392Z",
+  "generatedAt": "2026-12-16T06:47:24.571Z",
   "tools": [
     {
       "name": "Starship",
       "url": "https://starship.rs/",
-      "tldr": "一个跨 shell 的提示符工具，提供快速、可高度定制化的终端体验",
+      "tldr": "一个跨 Shell 的提示符工具，提供快速、可高度定制化的终端体验",
       "scenarios": [
         "为不同 shell 提供统一的终端提示符体验",
         "自定义终端提示符显示信息和样式",
@@ -23,6 +23,12 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1772705027
     },
@@ -49,12 +55,18 @@
         "File Management",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Browser Extension"
+      ],
       "timestamp": 1772705285
     },
     {
       "name": "tere",
       "url": "https://github.com/mgunyho/tere",
-      "tldr": "A terminal file manager that works like ranger but with vim like keybindings",
+      "tldr": "一款类似 Ranger 的终端文件管理器，但拥有类似 Vim 的快捷键",
       "scenarios": [
         "在终端中快速浏览文件系统",
         "使用类似 vim 的快捷键管理文件",
@@ -73,6 +85,11 @@
         "Developer Tools",
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1772705364
     },
@@ -99,6 +116,11 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1772705419
     },
     {
@@ -124,6 +146,14 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1772705542
     },
     {
@@ -147,6 +177,11 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1772705609
     },
@@ -172,6 +207,10 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1772705750
     },
     {
@@ -196,6 +235,10 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1772762844
     },
     {
@@ -219,6 +262,9 @@
       "categories": [
         "Text Input & Writing",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1772763180
     },
@@ -245,6 +291,10 @@
         "File Management",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1772789810
     },
     {
@@ -269,6 +319,10 @@
         "Text Input & Writing",
         "Communication",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1772790014
     },
@@ -295,6 +349,10 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1773037515
     },
     {
@@ -320,6 +378,11 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773037669
     },
     {
@@ -343,6 +406,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1773040276
     },
@@ -368,6 +434,11 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773040495
     },
     {
@@ -391,6 +462,9 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773040594
     },
@@ -418,6 +492,9 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1773041216
     },
     {
@@ -442,12 +519,16 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1773041336
     },
     {
       "name": "GCOP",
       "url": "https://gcop.zeeland.top/",
-      "tldr": "An AI-powered Git assistant that generates smart commit messages and provides intuitive commands to streamline version control workflows",
+      "tldr": "一款 AI 驱动的 Git 助手，可生成智能提交信息并提供直观的命令，以简化版本控制工作流程",
       "scenarios": [
         "Automatically generating meaningful commit messages",
         "Learning from repository history to match team coding style",
@@ -465,6 +546,12 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1773043936
     },
@@ -489,6 +576,14 @@
       "categories": [
         "Reading & Information",
         "Text Input & Writing"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
       ],
       "timestamp": 1773044314
     },
@@ -516,6 +611,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1773045844
     },
     {
@@ -539,6 +637,11 @@
         "Developer Tools",
         "System & Automation",
         "Security & Privacy"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773045944
     },
@@ -564,6 +667,9 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773048151
     },
@@ -591,6 +697,11 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773048329
     },
     {
@@ -614,6 +725,7 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1773049433
     },
     {
@@ -638,6 +750,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773051560
     },
     {
@@ -661,6 +778,11 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773120593
     },
@@ -688,6 +810,11 @@
         "Developer Tools",
         "Communication"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773123784
     },
     {
@@ -712,6 +839,11 @@
         "Text Input & Writing",
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773125433
     },
@@ -740,6 +872,7 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1773365814
     },
     {
@@ -764,6 +897,10 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows"
+      ],
       "timestamp": 1773366530
     },
     {
@@ -787,6 +924,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1773368116
     },
@@ -813,6 +953,11 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1773380682
     },
     {
@@ -836,6 +981,10 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1773381141
     },
@@ -862,6 +1011,14 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1773385673
     },
     {
@@ -886,6 +1043,9 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1773648697
     },
     {
@@ -909,6 +1069,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1773649249
     },
@@ -935,6 +1098,10 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1773715926
     },
     {
@@ -960,6 +1127,10 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1773731958
     },
     {
@@ -984,6 +1155,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1773797554
     },
@@ -1011,6 +1185,11 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773797717
     },
     {
@@ -1036,6 +1215,9 @@
         "File Management",
         "Security & Privacy"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1773798574
     },
     {
@@ -1060,6 +1242,9 @@
         "Developer Tools",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1773798656
     },
     {
@@ -1083,6 +1268,9 @@
       "categories": [
         "File Management",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773798879
     },
@@ -1111,12 +1299,18 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1773799245
     },
     {
       "name": "NoteDiscovery",
       "url": "https://github.com/gamosoft/NoteDiscovery",
-      "tldr": "一款轻量级自托管笔记应用，提供隐私保护、快速搜索和AI集成功能",
+      "tldr": "一款轻量级自托管笔记应用，提供隐私保护、快速搜索和 AI 集成功能",
       "scenarios": [
         "构建个人知识库和第二大脑",
         "团队协作笔记管理",
@@ -1134,6 +1328,9 @@
       "categories": [
         "Knowledge Management",
         "Text Input & Writing"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773799565
     },
@@ -1161,6 +1358,13 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1773800488
     },
     {
@@ -1185,6 +1389,9 @@
         "Knowledge Management",
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773801142
     },
@@ -1213,6 +1420,10 @@
         "File Management",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1773801551
     },
     {
@@ -1240,6 +1451,11 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "iOS"
+      ],
       "timestamp": 1773802024
     },
     {
@@ -1265,6 +1481,13 @@
         "System & Automation",
         "Communication"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "FreeBSD",
+        "NetBSD"
+      ],
       "timestamp": 1773802562
     },
     {
@@ -1288,6 +1511,11 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773802698
     },
@@ -1314,6 +1542,9 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Windows"
+      ],
       "timestamp": 1773808751
     },
     {
@@ -1337,6 +1568,11 @@
       "categories": [
         "Reading & Information",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773808905
     },
@@ -1363,6 +1599,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1773820186
     },
     {
@@ -1386,6 +1627,9 @@
       "categories": [
         "Text Input & Writing",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773887492
     },
@@ -1414,6 +1658,12 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1773887598
     },
     {
@@ -1437,6 +1687,12 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1773888903
     },
@@ -1462,6 +1718,7 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1773888945
     },
     {
@@ -1487,10 +1744,16 @@
         "Media & Creativity",
         "Data & Analytics"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1773889192
     },
     {
-      "name": "fresh",
+      "name": "Deno Fresh",
       "url": "https://github.com/denoland/fresh",
       "tldr": "一个现代化的 Web 框架，专注于速度、可靠性和简单性，支持零运行时开销和岛屿式客户端水合",
       "scenarios": [
@@ -1510,6 +1773,7 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1773889342
     },
     {
@@ -1533,6 +1797,14 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Android",
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1773909045
     },
@@ -1558,6 +1830,12 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "BSD"
+      ],
       "timestamp": 1773909741
     },
     {
@@ -1581,6 +1859,11 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1773909831
     },
@@ -1607,6 +1890,14 @@
         "System & Automation",
         "Communication"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1773915779
     },
     {
@@ -1629,6 +1920,12 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1773972614
     },
@@ -1653,6 +1950,9 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1773972805
     },
@@ -1679,6 +1979,9 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1773993261
     },
     {
@@ -1702,6 +2005,13 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1774331863
     },
@@ -1727,6 +2037,13 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1774331930
     },
     {
@@ -1751,6 +2068,13 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1774331975
     },
     {
@@ -1774,6 +2098,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1774490704
     },
@@ -1800,6 +2127,11 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension",
+        "Docker"
+      ],
       "timestamp": 1774491394
     },
     {
@@ -1823,6 +2155,12 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "FreeBSD"
       ],
       "timestamp": 1774575079
     },
@@ -1849,6 +2187,9 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1774575174
     },
     {
@@ -1872,6 +2213,10 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Linux",
+        "Web"
       ],
       "timestamp": 1774575346
     },
@@ -1897,6 +2242,10 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [
+        "Web",
+        "Node.js"
+      ],
       "timestamp": 1774575415
     },
     {
@@ -1919,6 +2268,9 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1774575496
     },
@@ -1945,6 +2297,10 @@
         "Reading & Information",
         "Developer Tools"
       ],
+      "platform": [
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1774579184
     },
     {
@@ -1968,6 +2324,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1774839143
     },
@@ -1993,6 +2352,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1774848983
     },
     {
@@ -2017,34 +2379,10 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1774951081
-    },
-    {
-      "name": "CoPaw",
-      "url": "https://copaw.agentscope.io/",
-      "tldr": "一个可本地部署的 AI 助手工作台，支持多平台接入与能力扩展",
-      "scenarios": [
-        "个人智能助手管理",
-        "多平台消息统一处理",
-        "社交动态追踪汇总",
-        "创意与构建支持",
-        "研究与学习辅助",
-        "生产力提升工具",
-        "个性化配置与记忆管理"
-      ],
-      "tags": [
-        "AI Assistant",
-        "Multi-Agent",
-        "Privacy-Focused",
-        "Cross-Platform",
-        "Open Source"
-      ],
-      "categories": [
-        "Developer Tools",
-        "System & Automation",
-        "Communication"
-      ],
-      "timestamp": 1775021897
     },
     {
       "name": "oxideterm",
@@ -2070,10 +2408,15 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1775194202
     },
     {
-      "name": "Rename.Tools | 在线批量文件重命名工具",
+      "name": "Rename.Tools",
       "url": "https://rename.tools/zh/app",
       "tldr": "一款免费快速的在线批量文件重命名工具，注重隐私安全",
       "scenarios": [
@@ -2093,6 +2436,9 @@
       "categories": [
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1775194255
     },
@@ -2118,6 +2464,10 @@
         "Developer Tools",
         "System & Automation",
         "Communication"
+      ],
+      "platform": [
+        "Web",
+        "Docker"
       ],
       "timestamp": 1775194370
     },
@@ -2145,6 +2495,9 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1775194511
     },
     {
@@ -2169,31 +2522,12 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1775194818
-    },
-    {
-      "name": "Rename.Tools",
-      "url": "https://rename.tools/zh/app",
-      "tldr": "一款免费快速的在线批量文件重命名工具，注重隐私安全",
-      "scenarios": [
-        "批量重命名下载的图片文件",
-        "整理项目文件夹中的文档",
-        "统一音乐文件的命名格式",
-        "重命名大量照片以按时间排序",
-        "规范化上传到服务器的文件名"
-      ],
-      "tags": [
-        "File Management",
-        "Batch Processing",
-        "Privacy-Focused",
-        "Web-Based",
-        "Free"
-      ],
-      "categories": [
-        "File Management",
-        "System & Automation"
-      ],
-      "timestamp": 1775194255
     },
     {
       "name": "winshot",
@@ -2217,6 +2551,9 @@
         "Developer Tools",
         "System & Automation",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Windows"
       ],
       "timestamp": 1775195070
     },
@@ -2242,33 +2579,10 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [
+        "Browser Extension"
+      ],
       "timestamp": 1775195156
-    },
-    {
-      "name": "baserow",
-      "url": "https://github.com/baserow/baserow",
-      "tldr": "一个无代码平台，可构建数据库、自动化、应用和 AI 代理，支持云端和自托管部署，符合 GDPR、HIPAA 和 SOC 2 标准",
-      "scenarios": [
-        "创建和管理业务数据库",
-        "构建无代码应用程序",
-        "自动化工作流程",
-        "开发 AI 代理和智能应用",
-        "替代 Airtable 的开源数据库解决方案",
-        "团队协作和数据管理"
-      ],
-      "tags": [
-        "No-Code",
-        "Database",
-        "Open Source",
-        "AI Integration",
-        "Self-Hosted"
-      ],
-      "categories": [
-        "Knowledge Management",
-        "Developer Tools",
-        "Data & Analytics"
-      ],
-      "timestamp": 1775195344
     },
     {
       "name": "Memos",
@@ -2293,6 +2607,10 @@
         "Knowledge Management",
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1775525487
     },
@@ -2320,6 +2638,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1775531614
     },
     {
@@ -2343,6 +2666,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1775531710
     },
@@ -2369,6 +2695,9 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1775635441
     },
     {
@@ -2394,6 +2723,10 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1775638661
     },
     {
@@ -2417,6 +2750,13 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Linux",
+        "FreeBSD",
+        "OpenBSD",
+        "NetBSD"
       ],
       "timestamp": 1775700883
     },
@@ -2443,6 +2783,15 @@
         "Reading & Information",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1775701502
     },
     {
@@ -2467,6 +2816,11 @@
         "Developer Tools",
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1775813831
     },
@@ -2493,6 +2847,12 @@
         "Reading & Information",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Browser Extension"
+      ],
       "timestamp": 1776130086
     },
     {
@@ -2517,6 +2877,11 @@
         "Text Input & Writing",
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1776133069
     },
@@ -2543,6 +2908,14 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1776133315
     },
     {
@@ -2567,6 +2940,11 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1776133808
     },
     {
@@ -2590,6 +2968,10 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows"
       ],
       "timestamp": 1776390934
     },
@@ -2616,6 +2998,9 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1776390989
     },
     {
@@ -2639,6 +3024,13 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
       ],
       "timestamp": 1776393012
     },
@@ -2667,6 +3059,9 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Browser Extension"
+      ],
       "timestamp": 1776662920
     },
     {
@@ -2691,6 +3086,11 @@
         "Developer Tools",
         "System & Automation",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1776664698
     },
@@ -2718,6 +3118,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1776733962
     },
     {
@@ -2741,6 +3144,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Windows"
       ],
       "timestamp": 1776822366
     },
@@ -2768,6 +3174,9 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Linux"
+      ],
       "timestamp": 1776996374
     },
     {
@@ -2793,12 +3202,15 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1776996434
     },
     {
       "name": "Laws of Software Engineering",
       "url": "https://lawsofsoftwareengineering.com/",
-      "tldr": "A collection of 56 principles and patterns that shape software systems, teams, and decisions",
+      "tldr": "一套由 56 条原则与模式组成的集合，用于塑造软件系统、团队以及决策",
       "scenarios": [
         "软件开发团队参考最佳实践",
         "软件架构师设计系统架构",
@@ -2816,6 +3228,9 @@
       "categories": [
         "Knowledge Management",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1776996605
     },
@@ -2840,6 +3255,9 @@
       "categories": [
         "Knowledge Management",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1777514037
     },
@@ -2867,6 +3285,10 @@
         "Developer Tools",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web",
+        "CLI"
+      ],
       "timestamp": 1778290776
     },
     {
@@ -2892,12 +3314,18 @@
         "Developer Tools",
         "Data & Analytics"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1778290876
     },
     {
       "name": "grobid",
       "url": "https://github.com/grobidOrg/grobid",
-      "tldr": "A machine learning library for extracting structured data from academic PDF documents",
+      "tldr": "一个用于从学术 PDF 文档中提取结构化数据的机器学习库",
       "scenarios": [
         "从学术论文中提取引用信息",
         "解析PDF文档的元数据和结构",
@@ -2916,6 +3344,11 @@
         "Reading & Information",
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1778290933
     },
@@ -2941,6 +3374,12 @@
         "Knowledge Management",
         "Reading & Information",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1778463736
     },
@@ -2968,6 +3407,9 @@
         "Media & Creativity",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1778464089
     },
     {
@@ -2991,6 +3433,12 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Android"
       ],
       "timestamp": 1778465202
     },
@@ -3017,6 +3465,10 @@
         "File Management",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1778465498
     },
     {
@@ -3041,6 +3493,10 @@
         "Knowledge Management",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1778635788
     },
     {
@@ -3063,6 +3519,11 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1778814664
     },
@@ -3089,6 +3550,9 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1778815096
     },
     {
@@ -3113,12 +3577,15 @@
         "Reading & Information",
         "Developer Tools"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1778815345
     },
     {
       "name": "kooky",
       "url": "https://github.com/iAmCorey/kooky",
-      "tldr": "A minimal modern terminal for AI coding experience with split panes and agent support",
+      "tldr": "一款面向 AI 编程体验的极简现代终端，支持分屏窗格和智能代理",
       "scenarios": [
         "AI 辅助编程会话管理",
         "多任务并行开发环境",
@@ -3136,6 +3603,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1778815407
     },
@@ -3159,6 +3629,14 @@
       ],
       "categories": [
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
       ],
       "timestamp": 1778823272
     },
@@ -3184,6 +3662,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1779083790
     },
     {
@@ -3208,6 +3689,9 @@
         "Text Input & Writing",
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1779182049
     },
@@ -3235,6 +3719,13 @@
         "System & Automation",
         "Communication"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web",
+        "Docker"
+      ],
       "timestamp": 1779255908
     },
     {
@@ -3259,6 +3750,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1779256464
     },
     {
@@ -3282,6 +3778,10 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Web",
+        "Browser Extension"
       ],
       "timestamp": 1779421015
     },
@@ -3308,6 +3808,10 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Web",
+        "Browser Extension"
+      ],
       "timestamp": 1779421063
     },
     {
@@ -3331,6 +3835,9 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1779763791
     },
@@ -3359,6 +3866,9 @@
         "Developer Tools",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1779778502
     },
     {
@@ -3385,6 +3895,12 @@
         "File Management",
         "Data & Analytics"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1779778628
     },
     {
@@ -3407,6 +3923,9 @@
       ],
       "categories": [
         "Data & Analytics"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1779778690
     },
@@ -3433,6 +3952,9 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1779778846
     },
     {
@@ -3458,12 +3980,13 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [],
       "timestamp": 1779849199
     },
     {
       "name": "capcap",
       "url": "https://github.com/realskyrin/capcap",
-      "tldr": "通过双击⌘键快速截图，支持窗口/区域/滚动捕获，内置可编辑标注工具（箭头、马赛克、文本等），可美化并一键上传至自建对象存储，常驻菜单栏，纯原生AppKit开发，无遥测无订阅",
+      "tldr": "通过双击 ⌘ 键快速截图，支持窗口/区域/滚动捕获，内置可编辑标注工具（箭头、马赛克、文本等），可美化并一键上传至自建对象存储，常驻菜单栏，纯原生 AppKit 开发，无遥测无订阅",
       "scenarios": [
         "快速截图并添加标注后分享给他人",
         "滚动截取长网页或聊天记录并拼接为一张图片",
@@ -3484,38 +4007,15 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1780023510
-    },
-    {
-      "name": "open-design",
-      "url": "https://github.com/nexu-io/open-design",
-      "tldr": "本地优先、开源的设计替代方案，利用你已有的编码代理CLI驱动设计工作流，内置132种技能和150个设计系统，支持原型、演示文稿、图片、视频等多格式输出，完全本地运行，可部署到Vercel",
-      "scenarios": [
-        "快速生成网页原型和营销着陆页",
-        "设计移动应用原型（带设备框架）",
-        "创建杂志风格演示文稿和幻灯片",
-        "生成社交媒体轮播图和海报",
-        "制作运动图形和动画素材",
-        "编写产品需求文档和OKR评分表",
-        "构建内部看板和管理仪表盘"
-      ],
-      "tags": [
-        "Open Source",
-        "Local-first",
-        "Design Tool",
-        "Agent-driven",
-        "Skill-based"
-      ],
-      "categories": [
-        "Developer Tools",
-        "Media & Creativity"
-      ],
-      "timestamp": 1780023648
     },
     {
       "name": "cmux",
       "url": "https://cmux.com",
-      "tldr": "一款原生macOS终端模拟器，专为多任务和编码代理设计，提供垂直标签、通知环、内置可脚本化浏览器、分屏及GPU加速渲染，支持CLI和Socket API自动化",
+      "tldr": "一款原生 macOS 终端模拟器，专为多任务和编码代理设计，提供垂直标签、通知环、内置可脚本化浏览器、分屏及 GPU 加速渲染，支持 CLI 和 Socket API 自动化",
       "scenarios": [
         "同时运行和管理多个编码代理（如Claude Code、Codex等）",
         "在终端内垂直组织多个工作区，快速切换不同项目",
@@ -3535,6 +4035,9 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1780024277
     },
@@ -3561,6 +4064,9 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1780025766
     },
     {
@@ -3585,6 +4091,11 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1780031624
     },
@@ -3611,6 +4122,11 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1780450089
     },
     {
@@ -3635,6 +4151,11 @@
       ],
       "categories": [
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1780450153
     },
@@ -3661,6 +4182,10 @@
         "Knowledge Management",
         "Reading & Information"
       ],
+      "platform": [
+        "Mac",
+        "Linux"
+      ],
       "timestamp": 1780464322
     },
     {
@@ -3685,6 +4210,12 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1780982571
     },
@@ -3713,6 +4244,12 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1781058755
     },
     {
@@ -3735,6 +4272,13 @@
       ],
       "categories": [
         "File Management"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Android",
+        "Web"
       ],
       "timestamp": 1781231609
     },
@@ -3761,6 +4305,11 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1781516991
     },
     {
@@ -3785,6 +4334,9 @@
       "categories": [
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Windows"
       ],
       "timestamp": 1781517081
     },
@@ -3812,6 +4364,11 @@
         "Reading & Information",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1781518343
     },
     {
@@ -3836,6 +4393,9 @@
       ],
       "categories": [
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1781526286
     },
@@ -3862,6 +4422,9 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Linux"
+      ],
       "timestamp": 1781573364
     },
     {
@@ -3885,6 +4448,7 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1781660675
     },
     {
@@ -3909,6 +4473,7 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1781661151
     },
     {
@@ -3934,6 +4499,11 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1781661355
     },
     {
@@ -3957,6 +4527,13 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Android",
+        "Web"
+      ],
       "timestamp": 1781768518
     },
     {
@@ -3979,6 +4556,11 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1782293152
     },
@@ -4006,6 +4588,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1782357220
     },
     {
@@ -4030,6 +4615,11 @@
       ],
       "categories": [
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1782364842
     },
@@ -4056,6 +4646,11 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1782701384
     },
     {
@@ -4080,6 +4675,9 @@
       "categories": [
         "Knowledge Management",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1782723652
     },
@@ -4107,6 +4705,9 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1782986669
     },
     {
@@ -4132,6 +4733,10 @@
       "categories": [
         "Developer Tools",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac",
+        "iOS"
       ],
       "timestamp": 1783043222
     },
@@ -4159,6 +4764,9 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Linux"
+      ],
       "timestamp": 1783043265
     },
     {
@@ -4184,6 +4792,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1783388440
     },
@@ -4211,6 +4822,9 @@
         "Developer Tools",
         "Security & Privacy"
       ],
+      "platform": [
+        "iOS"
+      ],
       "timestamp": 1783389372
     },
     {
@@ -4233,18 +4847,12 @@
       "categories": [
         "System & Automation"
       ],
-      "timestamp": 1783661178
-    },
-    {
-      "name": "eve",
-      "url": "https://github.com/nexmoe/eve",
-      "tldr": null,
-      "scenarios": [
-        "_暂无_"
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
-      "tags": [],
-      "categories": [],
-      "timestamp": 1783661258
+      "timestamp": 1783661178
     },
     {
       "name": "boss-zhipin-scraper",
@@ -4268,6 +4876,7 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [],
       "timestamp": 1783661957
     },
     {
@@ -4290,6 +4899,11 @@
       "categories": [
         "Text Input & Writing",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1783662382
     },
@@ -4317,6 +4931,9 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1784011309
     },
     {
@@ -4342,6 +4959,11 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1784011681
     },
@@ -4369,6 +4991,7 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1784012603
     },
     {
@@ -4396,6 +5019,9 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1784080160
     },
     {
@@ -4419,6 +5045,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1784081094
     },
@@ -4446,6 +5075,12 @@
         "Media & Creativity",
         "Security & Privacy"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1784093527
     },
     {
@@ -4470,6 +5105,9 @@
       "categories": [
         "Knowledge Management",
         "Reading & Information"
+      ],
+      "platform": [
+        "Browser Extension"
       ],
       "timestamp": 1784103189
     },
@@ -4498,6 +5136,11 @@
         "File Management",
         "Security & Privacy"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1784188464
     },
     {
@@ -4523,6 +5166,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1784254840
     },
     {
@@ -4547,6 +5195,11 @@
       "categories": [
         "System & Automation",
         "Security & Privacy"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1784254887
     },
@@ -4575,6 +5228,9 @@
         "File Management",
         "Security & Privacy"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1784254936
     },
     {
@@ -4601,6 +5257,10 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1784255143
     },
     {
@@ -4624,6 +5284,7 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [],
       "timestamp": 1784275414
     },
     {
@@ -4650,6 +5311,11 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1784596874
     },
     {
@@ -4674,6 +5340,7 @@
         "File Management",
         "Media & Creativity"
       ],
+      "platform": [],
       "timestamp": 1784596924
     },
     {
@@ -4698,6 +5365,10 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows"
       ],
       "timestamp": 1784597015
     },
@@ -4726,6 +5397,10 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows"
+      ],
       "timestamp": 1784857819
     },
     {
@@ -4750,6 +5425,9 @@
         "Developer Tools",
         "File Management",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1784858846
     },
@@ -4778,33 +5456,10 @@
         "Reading & Information",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1784859051
-    },
-    {
-      "name": "GitHub",
-      "url": "https://github.com/slvDev/esp32-ai",
-      "tldr": "一个基于 Git 的代码托管与协作平台，支持开源与私有项目，提供 Issue、PR、Actions、Copilot 等功能",
-      "scenarios": [
-        "托管和管理 Git 仓库",
-        "团队协作开发与代码审查",
-        "自动化 CI/CD 流水线",
-        "管理项目问题与任务",
-        "通过 GitHub Pages 部署静态站点",
-        "发现和贡献开源项目",
-        "使用 GitHub Copilot 辅助编码"
-      ],
-      "tags": [
-        "Version Control",
-        "Collaboration",
-        "Code Hosting",
-        "CI/CD",
-        "Open Source"
-      ],
-      "categories": [
-        "Knowledge Management",
-        "Developer Tools"
-      ],
-      "timestamp": 1785202066
     },
     {
       "name": "SoloMD",
@@ -4831,6 +5486,13 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
       "timestamp": 1785311086
     },
     {
@@ -4855,6 +5517,9 @@
       "categories": [
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1785311231
     },
@@ -4882,6 +5547,7 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1785311376
     },
     {
@@ -4909,6 +5575,10 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows"
+      ],
       "timestamp": 1785313770
     },
     {
@@ -4935,6 +5605,9 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1785486829
     },
     {
@@ -4959,6 +5632,12 @@
       "categories": [
         "Reading & Information",
         "Security & Privacy"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS"
       ],
       "timestamp": 1785487342
     },
@@ -4986,6 +5665,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1785487450
     },
     {
@@ -5011,6 +5693,10 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Linux"
+      ],
       "timestamp": 1785487519
     },
     {
@@ -5035,6 +5721,10 @@
       ],
       "categories": [
         "System & Automation"
+      ],
+      "platform": [
+        "Linux",
+        "Web"
       ],
       "timestamp": 1785487651
     },
@@ -5063,6 +5753,13 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Android",
+        "Browser Extension"
+      ],
       "timestamp": 1785487714
     },
     {
@@ -5089,6 +5786,9 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Windows"
+      ],
       "timestamp": 1785487833
     },
     {
@@ -5111,6 +5811,9 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1785488018
     },
@@ -5137,6 +5840,10 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Linux"
       ],
       "timestamp": 1786412795
     },
@@ -5165,6 +5872,12 @@
         "Developer Tools",
         "Data & Analytics"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1786501196
     },
     {
@@ -5192,6 +5905,7 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [],
       "timestamp": 1786516151
     },
     {
@@ -5219,6 +5933,11 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1786931260
     },
     {
@@ -5245,6 +5964,11 @@
         "Text Input & Writing",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1786931375
     },
     {
@@ -5269,6 +5993,9 @@
       "categories": [
         "Reading & Information",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1786931575
     },
@@ -5297,6 +6024,9 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1786949726
     },
     {
@@ -5323,6 +6053,12 @@
         "Knowledge Management",
         "Reading & Information"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "iOS",
+        "Android"
+      ],
       "timestamp": 1787030274
     },
     {
@@ -5347,6 +6083,12 @@
       ],
       "categories": [
         "Reading & Information"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1787720538
     },
@@ -5374,10 +6116,14 @@
         "Reading & Information",
         "File Management"
       ],
+      "platform": [
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1787724156
     },
     {
-      "name": "KNAS 音乐整理",
+      "name": "KNAS",
       "url": "https://knas.site/zh/music-organizer",
       "tldr": "在 fnOS 与 FygoOS 上本地转换 NCM 并整理音乐库，按歌手与专辑归档，支持常见音频格式，保留歌词封面，操作可控且不修改原始文件",
       "scenarios": [
@@ -5398,6 +6144,9 @@
       "categories": [
         "File Management",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Linux"
       ],
       "timestamp": 1787793962
     },
@@ -5424,6 +6173,7 @@
       "categories": [
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1787813954
     },
     {
@@ -5449,32 +6199,10 @@
         "Knowledge Management",
         "Text Input & Writing"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1787894822
-    },
-    {
-      "name": "KNAS",
-      "url": "https://knas.site/zh/music-organizer",
-      "tldr": "在 fnOS 与 FygoOS 上本地转换 NCM 并整理音乐库，按歌手与专辑归档，支持常见音频格式，保留歌词封面，操作可控且不修改原始文件",
-      "scenarios": [
-        "将网易云音乐的 NCM 文件转换为 FLAC 或 MP3 格式",
-        "按歌手与专辑自动归档 NAS 上的音乐文件",
-        "批量整理音乐时查看逐文件进度并支持暂停重试",
-        "将同名歌词与封面一并归档到输出目录",
-        "对缺失标签的文件使用明确回退目录归类",
-        "在不重新编码的情况下快速复制归档常见格式音频"
-      ],
-      "tags": [
-        "Music Organizer",
-        "NAS",
-        "NCM Converter",
-        "Batch Conversion",
-        "Local-First"
-      ],
-      "categories": [
-        "File Management",
-        "Media & Creativity"
-      ],
-      "timestamp": 1787793962
     },
     {
       "name": "multi-row-tabs",
@@ -5498,6 +6226,12 @@
       "categories": [
         "Reading & Information",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Browser Extension"
       ],
       "timestamp": 1787895983
     },
@@ -5526,6 +6260,9 @@
         "Developer Tools",
         "Communication"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1787896050
     },
     {
@@ -5550,6 +6287,11 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1788313761
     },
@@ -5577,6 +6319,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1788313905
     },
     {
@@ -5601,6 +6346,11 @@
       ],
       "categories": [
         "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1788313951
     },
@@ -5628,6 +6378,13 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
       "timestamp": 1788314009
     },
     {
@@ -5653,6 +6410,11 @@
       "categories": [
         "Reading & Information",
         "Developer Tools"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1788490645
     },
@@ -5681,6 +6443,7 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [],
       "timestamp": 1789091959
     },
     {
@@ -5708,6 +6471,12 @@
         "Text Input & Writing",
         "Developer Tools"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1789539623
     },
     {
@@ -5733,6 +6502,9 @@
         "Knowledge Management",
         "Text Input & Writing",
         "Developer Tools"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1789539680
     },
@@ -5760,6 +6532,12 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1791509146
     },
     {
@@ -5785,6 +6563,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1791509627
     },
@@ -5812,6 +6593,9 @@
         "System & Automation",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1792115370
     },
     {
@@ -5837,6 +6621,9 @@
         "Developer Tools",
         "System & Automation",
         "Security & Privacy"
+      ],
+      "platform": [
+        "Android"
       ],
       "timestamp": 1792545301
     },
@@ -5864,6 +6651,9 @@
         "Knowledge Management",
         "Developer Tools"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1792719752
     },
     {
@@ -5888,6 +6678,12 @@
       "categories": [
         "Developer Tools",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
       ],
       "timestamp": 1792719809
     },
@@ -5915,6 +6711,11 @@
         "Developer Tools",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1792720177
     },
     {
@@ -5939,6 +6740,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1793238485
     },
@@ -5966,6 +6770,9 @@
         "Media & Creativity",
         "Data & Analytics"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1793238533
     },
     {
@@ -5990,6 +6797,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1794388520
     },
@@ -6016,6 +6826,9 @@
         "Knowledge Management",
         "Communication"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1794388573
     },
     {
@@ -6040,6 +6853,11 @@
       "categories": [
         "System & Automation",
         "Security & Privacy"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
       ],
       "timestamp": 1794388628
     },
@@ -6067,6 +6885,11 @@
         "Knowledge Management",
         "Reading & Information"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1794388699
     },
     {
@@ -6092,6 +6915,9 @@
         "File Management",
         "System & Automation",
         "Data & Analytics"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1794531649
     },
@@ -6120,6 +6946,12 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1794531768
     },
     {
@@ -6146,6 +6978,9 @@
         "System & Automation",
         "Security & Privacy"
       ],
+      "platform": [
+        "Web"
+      ],
       "timestamp": 1795399235
     },
     {
@@ -6170,6 +7005,9 @@
       "categories": [
         "Developer Tools",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1795743780
     },
@@ -6196,6 +7034,9 @@
         "System & Automation",
         "Data & Analytics"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1795743835
     },
     {
@@ -6220,6 +7061,9 @@
       "categories": [
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1796350337
     },
@@ -6248,6 +7092,12 @@
         "Developer Tools",
         "File Management"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
       "timestamp": 1796954213
     },
     {
@@ -6272,6 +7122,9 @@
       "categories": [
         "File Management",
         "System & Automation"
+      ],
+      "platform": [
+        "Mac"
       ],
       "timestamp": 1796954261
     },
@@ -6300,6 +7153,9 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac"
+      ],
       "timestamp": 1796954311
     },
     {
@@ -6326,34 +7182,12 @@
         "File Management",
         "System & Automation"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1797221402
-    },
-    {
-      "name": "metrik",
-      "url": "https://github.com/keros68/metrik",
-      "tldr": "统一查看本机多个 AI 编程 Agent 的剩余配额、重置倒计时与 Token 消耗，以桌面小组件或菜单栏面板常驻呈现，数据全部来自本地日志",
-      "scenarios": [
-        "同时订阅多个 AI 编程服务时，在同一屏看清各自剩余额度",
-        "额度临近用尽时收到系统通知，避免编码中途被切断",
-        "按周、按项目复盘 Token 消耗与模型占比",
-        "按公开 API 价格折算成本，判断订阅是否划算",
-        "多台电脑通过共享文件夹合并近 30 天用量统计",
-        "脚本或外部小组件通过 quota-json 命令行出口读取配额",
-        "导出 CSV 用于团队或个人账单核对"
-      ],
-      "tags": [
-        "Token Usage",
-        "Local-First",
-        "Desktop Widget",
-        "AI Agents",
-        "Open Source"
-      ],
-      "categories": [
-        "Developer Tools",
-        "System & Automation",
-        "Data & Analytics"
-      ],
-      "timestamp": 1797222346
     },
     {
       "name": "apple-design-skill",
@@ -6379,6 +7213,11 @@
         "Developer Tools",
         "Media & Creativity"
       ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux"
+      ],
       "timestamp": 1797222421
     },
     {
@@ -6402,6 +7241,9 @@
       "categories": [
         "File Management",
         "Media & Creativity"
+      ],
+      "platform": [
+        "Web"
       ],
       "timestamp": 1797225201
     }

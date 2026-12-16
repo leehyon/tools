@@ -1,33 +1,8 @@
-import type { Tool } from './types'
+import type { Tool, ToolRow } from './types'
 
 export function normalizeArray(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   return value.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean)
-}
-
-export function normalizeTool(raw: unknown): Tool | null {
-  if (!raw || typeof raw !== 'object') return null
-  const obj = raw as Record<string, unknown>
-  if (typeof obj.name !== 'string' || typeof obj.url !== 'string') return null
-  const platform = normalizePlatforms(normalizeArray(obj.Platform ?? obj.platform))
-  const tags = normalizeArray(obj.tags)
-  const categories = normalizeArray(obj.categories)
-  const tldr = typeof obj.tldr === 'string' ? obj.tldr : undefined
-  const guideMarkdown = typeof obj.guide_markdown === 'string' ? obj.guide_markdown : undefined
-  const guideMarkdownAlt = typeof obj.guideMarkdown === 'string' ? obj.guideMarkdown : undefined
-
-  return {
-    month: typeof obj.month === 'string' ? obj.month : undefined,
-    timestamp: typeof obj.timestamp === 'number' ? obj.timestamp : undefined,
-    name: obj.name,
-    url: obj.url,
-    description: typeof obj.description === 'string' ? obj.description : undefined,
-    tldr,
-    guide_markdown: guideMarkdown ?? guideMarkdownAlt,
-    tags,
-    categories,
-    Platform: platform
-  }
 }
 
 function normalizePlatformName(value: string): string {
@@ -35,7 +10,7 @@ function normalizePlatformName(value: string): string {
   const lower = v.toLowerCase()
 
   if (lower === 'mac' || lower === 'macos' || lower === 'os x' || lower === 'osx') return 'Mac'
-  if (lower === 'windows' || lower === 'win') return 'Windows'
+  if (lower === 'windows' || lower === 'win' || lower === 'win32') return 'Windows'
   if (lower === 'linux') return 'Linux'
   if (lower === 'web' || lower === 'browser') return 'Web'
   if (lower === 'ios') return 'iOS'
@@ -58,6 +33,26 @@ function normalizePlatforms(values: string[]): string[] {
   return out
 }
 
+export function normalizeTool(raw: unknown): Tool | null {
+  if (!raw || typeof raw !== 'object') return null
+  const obj = raw as Record<string, unknown>
+  if (typeof obj.name !== 'string' || typeof obj.url !== 'string') return null
+
+  return {
+    month: typeof obj.month === 'string' ? obj.month : undefined,
+    timestamp: typeof obj.timestamp === 'number' ? obj.timestamp : undefined,
+    name: obj.name,
+    url: obj.url,
+    description: typeof obj.description === 'string' ? obj.description : undefined,
+    tldr: typeof obj.tldr === 'string' ? obj.tldr : undefined,
+    guide_markdown: typeof obj.guide_markdown === 'string' ? obj.guide_markdown : undefined,
+    scenarios: normalizeArray(obj.scenarios),
+    tags: normalizeArray(obj.tags),
+    categories: normalizeArray(obj.categories),
+    Platform: normalizePlatforms(normalizeArray(obj.Platform ?? obj.platform))
+  }
+}
+
 export function uniq(items: string[]): string[] {
   const set = new Set<string>()
   for (const item of items) set.add(item)
@@ -74,21 +69,26 @@ export function safeUrl(url: string): string {
   }
 }
 
-export function toolMatchesKeyword(tool: Tool, keyword: string): boolean {
-  if (!keyword) return true
-  const haystackParts: string[] = []
-  haystackParts.push(tool.name)
-  if (tool.description) haystackParts.push(tool.description)
-  if (tool.tags?.length) haystackParts.push(tool.tags.join(' '))
-  if (tool.categories?.length) haystackParts.push(tool.categories.join(' '))
-  if (tool.Platform?.length) haystackParts.push(tool.Platform.join(' '))
-  const haystack = haystackParts.join(' ').toLowerCase()
-  return haystack.includes(keyword.toLowerCase())
-}
+export function toRow(tool: Tool): ToolRow {
+  const timestamp = tool.timestamp
+  const date =
+    typeof timestamp === 'number' && !Number.isNaN(new Date(timestamp * 1000).getTime())
+      ? new Date(timestamp * 1000).toISOString().slice(0, 10)
+      : (tool.month ?? '')
 
-export function monthLabel(yyyymm: string): string {
-  if (!/^\d{6}$/.test(yyyymm)) return yyyymm
-  return `${yyyymm.slice(0, 4)}-${yyyymm.slice(4, 6)}`
+  return {
+    name: tool.name,
+    url: tool.url,
+    tldr: tool.tldr ?? '',
+    scenarios: uniq(tool.scenarios ?? []),
+    categories: uniq(tool.categories ?? []),
+    platforms: uniq(tool.Platform ?? []),
+    tags: uniq(tool.tags ?? []),
+    date,
+    month: tool.month ?? '',
+    guide: tool.guide_markdown ?? '',
+    timestamp
+  }
 }
 
 function pad2(value: number): string {

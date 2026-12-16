@@ -6,28 +6,24 @@ export type Tool = {
   description?: string
   tldr?: string
   guide_markdown?: string
+  scenarios?: string[]
   tags?: string[]
   categories?: string[]
   Platform?: string[]
   platform?: string[]
 }
 
-// The shape the search index stores for each tool. It carries the guide
-// scenarios that the keyword fallback scores against, which the catalogue
-// record itself does not have.
-export type SearchTool = {
+// The catalogue entry as it is rendered in the list.
+export type ToolRow = {
   name: string
   url: string
-  tldr: string | null
+  tldr: string
   scenarios: string[]
-  tags: string[]
   categories: string[]
+  platforms: string[]
+  tags: string[]
+  date: string
+  month: string
+  guide: string
   timestamp?: number
-  matchedScenario?: string
-}
-
-export type SearchIndex = {
-  version: number
-  updatedAt: string
-  tools: SearchTool[]
 }
