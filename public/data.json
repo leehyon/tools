@@ -5976,5 +5976,28 @@
     ],
     "tldr": "用 Markdown 语法写作却能固定分页排版，内嵌字体与图片，支持表格公式、表单和批注，可导出带标签的 PDF",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-18-portable-markdown.md"
+  },
+  {
+    "month": "202612",
+    "name": "Shortcast",
+    "url": "https://github.com/mutonby/shortcast",
+    "timestamp": 1797564836,
+    "tags": [
+      "Video Editing",
+      "On-device AI",
+      "Open Source",
+      "Short Video",
+      "Auto Captioning"
+    ],
+    "categories": [
+      "Text Input & Writing",
+      "System & Automation",
+      "Media & Creativity"
+    ],
+    "Platform": [
+      "Mac"
+    ],
+    "tldr": "把长视频在Mac本地自动切成竖屏短片，生成三平台文案并排期发布",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-18-shortcast.md"
   }
 ]

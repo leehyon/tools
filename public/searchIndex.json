@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T01:41:53.136Z",
+  "generatedAt": "2026-12-18T03:34:18.059Z",
   "tools": [
     {
       "name": "Starship",
@@ -7456,6 +7456,35 @@
         "Linux"
       ],
       "timestamp": 1797558094
+    },
+    {
+      "name": "Shortcast",
+      "url": "https://github.com/mutonby/shortcast",
+      "tldr": "把长视频在Mac本地自动切成竖屏短片，生成三平台文案并排期发布",
+      "scenarios": [
+        "从播客或访谈长视频中自动剪出多条爆款短片",
+        "把直播录像快速拆解成可发布的竖屏内容",
+        "为已有的竖屏短视频自动撰写TikTok、Reels、YouTube文案",
+        "一次审核后把多条短片按每天一条排期发布",
+        "对隐私敏感、不便上传云端的素材做本地剪辑与字幕处理",
+        "用样例文案训练模型匹配个人写作风格"
+      ],
+      "tags": [
+        "Video Editing",
+        "On-device AI",
+        "Open Source",
+        "Short Video",
+        "Auto Captioning"
+      ],
+      "categories": [
+        "Text Input & Writing",
+        "System & Automation",
+        "Media & Creativity"
+      ],
+      "platform": [
+        "Mac"
+      ],
+      "timestamp": 1797564836
     }
   ]
 }
