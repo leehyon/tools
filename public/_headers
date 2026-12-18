@@ -21,6 +21,14 @@
 /searchIndex.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
+# The share card is fetched by the platform that builds the preview, not
+# by a visitor, so it has to be reachable without a warm cache.
+/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 # The HTML shell references hashed assets, so it must not be cached long.
 /index.html
   Cache-Control: public, max-age=0, must-revalidate

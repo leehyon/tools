@@ -48,6 +48,22 @@
 
 `public/_headers` 是 Cloudflare Pages 的缓存规则文件：带内容哈希的 `/assets/*` 与 `/fonts/*` 缓存一年，可变的 JSON 缓存 5 分钟。
 
+## 分享卡片
+
+分享链接的缩略图由平台抓取页面元信息后自行渲染，因此元信息必须写在 `index.html` 的静态 HTML 里（爬虫不执行 JavaScript），图片也必须是平台能识别的位图。
+
+- `public/og.png` —— 1200×630 的 Open Graph 卡片，取本站配色与字体绘制
+- `public/apple-touch-icon.png` —— 180×180 的 iOS 触摸图标
+- `index.html` 中声明 `og:*` 与 `twitter:*` 元信息，图片 URL 必须是绝对地址
+
+改版后重新生成图片（需要 ImageMagick 与 JetBrains Mono / Noto CJK 字体）：
+
+```
+npm run generate:og
+```
+
+图片产物提交入库，构建机无需安装 ImageMagick。
+
 ## 搜索与向量索引
 
 - `public/data.json` 是目录数据，`public/searchIndex.json` 是关键词检索用的摘要与场景

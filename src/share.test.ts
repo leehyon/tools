@@ -1,0 +1,78 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+
+/**
+ * A shared link is turned into a card by the platform, not by the page:
+ * the crawler reads the markup and fetches the image on its own. So the
+ * metadata has to be in the HTML of the shell, and the image has to be a
+ * bitmap at an absolute URL.
+ *
+ * These assertions guard that contract, since a missing tag or a
+ * relative image URL silently drops the preview.
+ */
+const root = fileURLToPath(new URL('..', import.meta.url))
+const html = readFileSync(`${root}/index.html`, 'utf-8')
+
+function meta(property: string): string | undefined {
+  const match = new RegExp(
+    `<meta[^>]*property=["']${property}["'][^>]*content=["']([^"']*)["']`,
+    'i'
+  ).exec(html)
+  return match?.[1]
+}
+
+function metaByName(name: string): string | undefined {
+  const match = new RegExp(
+    `<meta[^>]*name=["']${name}["'][^>]*content=["']([^"']*)["']`,
+    'i'
+  ).exec(html)
+  return match?.[1]
+}
+
+describe('share metadata', () => {
+  it('declares the Open Graph card', () => {
+    expect(meta('og:type')).toBe('website')
+    expect(meta('og:site_name')).toBe('What I Use')
+    expect(meta('og:title')).toBeTruthy()
+    expect(meta('og:description')).toBeTruthy()
+  })
+
+  it('points at the preview image with an absolute URL', () => {
+    const image = meta('og:image')
+    expect(image).toBe('https://tools.kohsruhe.com/og.png')
+    expect(image).toMatch(/^https:\/\//)
+  })
+
+  it('declares the size of the preview image', () => {
+    expect(meta('og:image:width')).toBe('1200')
+    expect(meta('og:image:height')).toBe('630')
+    expect(meta('og:image:type')).toBe('image/png')
+  })
+
+  it('declares the Twitter card', () => {
+    expect(metaByName('twitter:card')).toBe('summary_large_image')
+    expect(metaByName('twitter:title')).toBeTruthy()
+    expect(metaByName('twitter:image')).toBe('https://tools.kohsruhe.com/og.png')
+  })
+
+  it('has a title and a description of their own', () => {
+    expect(html).toMatch(/<title>[^<]+<\/title>/)
+    expect(metaByName('description')).toBeTruthy()
+  })
+})
+
+describe('share images', () => {
+  it('ships the preview image as a bitmap, since SVG is ignored', () => {
+    const image = `${root}/public/og.png`
+    expect(existsSync(image)).toBe(true)
+    // The PNG signature, so a renamed SVG cannot pass for one.
+    const header = readFileSync(image).subarray(0, 8)
+    expect([...header]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  })
+
+  it('ships the touch icon for the share sheet of a phone', () => {
+    expect(existsSync(`${root}/public/apple-touch-icon.png`)).toBe(true)
+    expect(html).toMatch(/rel=["']apple-touch-icon["']/)
+  })
+})
