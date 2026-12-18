@@ -5999,5 +5999,33 @@
     ],
     "tldr": "把长视频在Mac本地自动切成竖屏短片，生成三平台文案并排期发布",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-18-shortcast.md"
+  },
+  {
+    "month": "202612",
+    "name": "Token Tracker",
+    "url": "https://www.tokentracker.cc/",
+    "timestamp": 1797570532,
+    "tags": [
+      "AI Cost Tracking",
+      "Token Usage",
+      "Open Source",
+      "Local-First",
+      "Dashboard"
+    ],
+    "categories": [
+      "Developer Tools",
+      "System & Automation",
+      "Data & Analytics"
+    ],
+    "Platform": [
+      "Mac",
+      "Windows",
+      "Linux",
+      "Node.js",
+      "Web",
+      "CLI"
+    ],
+    "tldr": "本地优先的开源仪表盘，自动聚合 49 款 AI 编程工具的 token 用量与成本，无需账号，提示词与代码不会上传",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-18-token-tracker.md"
   }
 ]
