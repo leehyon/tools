@@ -52,7 +52,7 @@
 
 分享链接的缩略图由平台抓取页面元信息后自行渲染，因此元信息必须写在 `index.html` 的静态 HTML 里（爬虫不执行 JavaScript），图片也必须是平台能识别的位图。
 
-- `public/og.png` —— 1200×630 的 Open Graph 卡片，取本站配色与字体绘制
+- `public/og.png` —— 1200×1200 的 Open Graph 卡片，取本站配色与字体绘制
 - `public/apple-touch-icon.png` —— 180×180 的 iOS 触摸图标
 - `index.html` 中声明 `og:*` 与 `twitter:*` 元信息，图片 URL 必须是绝对地址
 

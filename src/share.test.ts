@@ -30,6 +30,12 @@ function metaByName(name: string): string | undefined {
   return match?.[1]
 }
 
+/** The pixel size of a PNG, read from the header of the file. */
+function pngSize(path: string): { width: number; height: number } {
+  const header = readFileSync(path).subarray(16, 24)
+  return { width: header.readUInt32BE(0), height: header.readUInt32BE(4) }
+}
+
 describe('share metadata', () => {
   it('declares the Open Graph card', () => {
     expect(meta('og:type')).toBe('website')
@@ -45,9 +51,12 @@ describe('share metadata', () => {
   })
 
   it('declares the size of the preview image', () => {
-    expect(meta('og:image:width')).toBe('1200')
-    expect(meta('og:image:height')).toBe('630')
     expect(meta('og:image:type')).toBe('image/png')
+    // The declared size has to be the size of the file: a platform that
+    // reserves a landscape slot for a square image leaves a gap.
+    const { width, height } = pngSize(`${root}/public/og.png`)
+    expect(meta('og:image:width')).toBe(String(width))
+    expect(meta('og:image:height')).toBe(String(height))
   })
 
   it('declares the Twitter card', () => {
@@ -69,6 +78,13 @@ describe('share images', () => {
     // The PNG signature, so a renamed SVG cannot pass for one.
     const header = readFileSync(image).subarray(0, 8)
     expect([...header]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  })
+
+  it('ships a square preview image, which is what a chat app shows', () => {
+    const { width, height } = pngSize(`${root}/public/og.png`)
+    expect(width).toBe(height)
+    // Big enough to stay sharp in a preview, small enough for a fetch.
+    expect(width).toBeGreaterThanOrEqual(600)
   })
 
   it('ships the touch icon for the share sheet of a phone', () => {
