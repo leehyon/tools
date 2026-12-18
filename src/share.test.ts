@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { readPng } from './png'
 
 /**
  * A shared link is turned into a card by the platform, not by the page:
@@ -80,11 +81,38 @@ describe('share images', () => {
     expect([...header]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
   })
 
-  it('ships a square preview image, which is what a chat app shows', () => {
+  it('ships a preview image of the standard Open Graph size', () => {
     const { width, height } = pngSize(`${root}/public/og.png`)
-    expect(width).toBe(height)
-    // Big enough to stay sharp in a preview, small enough for a fetch.
-    expect(width).toBeGreaterThanOrEqual(600)
+    expect(width).toBe(1200)
+    expect(height).toBe(630)
+  })
+
+  it('keeps the message inside the square that a chat app cuts out', () => {
+    // WeChat cuts a wide image down to a square and keeps the middle of
+    // it. Anything that carries the message has to be in that middle
+    // square, or the shared link shows a clipped card.
+    const { width, height, pixels } = readPng(`${root}/public/og.png`)
+    const safe = Math.min(width, height)
+    const safeLeft = Math.floor((width - safe) / 2)
+    const safeRight = safeLeft + safe
+
+    // The texture outside the square is drawn in a dark grey. The text
+    // is drawn in ink, which is far brighter, so a pixel this bright
+    // out there would be a line that leaves the safe square.
+    const ink = 120
+
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        if (x >= safeLeft && x < safeRight) continue
+        const pixel = pixels[y * width + x]!
+        if (Math.max(pixel.r, pixel.g, pixel.b) >= ink) {
+          throw new Error(
+            `the card has ink at ${x},${y}, outside the safe square ` +
+              `${safeLeft}..${safeRight}`
+          )
+        }
+      }
+    }
   })
 
   it('ships the touch icon for the share sheet of a phone', () => {
