@@ -6027,5 +6027,30 @@
     ],
     "tldr": "本地优先的开源仪表盘，自动聚合 49 款 AI 编程工具的 token 用量与成本，无需账号，提示词与代码不会上传",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-18-token-tracker.md"
+  },
+  {
+    "month": "202612",
+    "name": "Say Sans",
+    "url": "https://adam.am/saysans/",
+    "timestamp": 1798167382,
+    "tags": [
+      "Typography",
+      "English Learning",
+      "Font",
+      "Pronunciation",
+      "Free"
+    ],
+    "categories": [
+      "Reading & Information",
+      "Text Input & Writing",
+      "Developer Tools"
+    ],
+    "Platform": [
+      "Mac",
+      "Windows",
+      "Web"
+    ],
+    "tldr": "用彩色字体在英文单词上叠加读音提示，标出隐藏音、不发音字母与重音，帮助看清发音",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-25-say-sans.md"
   }
 ]
