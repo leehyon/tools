@@ -6077,5 +6077,31 @@
     ],
     "tldr": "基于 CTranslate2 的 Whisper 语音转写实现，最高提速 4 倍且更省内存，支持 CPU/GPU、8 位量化与批量推理",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-29-faster-whisper.md"
+  },
+  {
+    "month": "202612",
+    "name": "buzz",
+    "url": "https://github.com/chidiwilliams/buzz",
+    "timestamp": 1798507873,
+    "tags": [
+      "Transcription",
+      "Translation",
+      "Offline",
+      "Subtitles",
+      "Open Source"
+    ],
+    "categories": [
+      "Text Input & Writing",
+      "System & Automation",
+      "Media & Creativity"
+    ],
+    "Platform": [
+      "Mac",
+      "Windows",
+      "Linux",
+      "CLI"
+    ],
+    "tldr": "在本地离线转写和翻译音频视频，基于 OpenAI Whisper，支持实时录音转写、说话人识别与字幕导出",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-29-buzz.md"
   }
 ]

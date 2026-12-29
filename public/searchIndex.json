@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T01:30:49.613Z",
+  "generatedAt": "2026-12-29T01:31:47.111Z",
   "tools": [
     {
       "name": "Starship",
@@ -7582,6 +7582,39 @@
         "Docker"
       ],
       "timestamp": 1798507826
+    },
+    {
+      "name": "buzz",
+      "url": "https://github.com/chidiwilliams/buzz",
+      "tldr": "在本地离线转写和翻译音频视频，基于 OpenAI Whisper，支持实时录音转写、说话人识别与字幕导出",
+      "scenarios": [
+        "把会议录音转成可搜索的文字稿",
+        "为视频批量生成 SRT 或 VTT 字幕",
+        "将 YouTube 链接的音频转写为文本",
+        "现场演讲或活动时实时上屏字幕",
+        "通过命令行批量自动化转写文件夹里的新音频",
+        "对嘈杂录音先做语音分离再转写以提高准确率",
+        "在插件中自动生成转写内容的 AI 摘要"
+      ],
+      "tags": [
+        "Transcription",
+        "Translation",
+        "Offline",
+        "Subtitles",
+        "Open Source"
+      ],
+      "categories": [
+        "Text Input & Writing",
+        "System & Automation",
+        "Media & Creativity"
+      ],
+      "platform": [
+        "Mac",
+        "Windows",
+        "Linux",
+        "CLI"
+      ],
+      "timestamp": 1798507873
     }
   ]
 }
