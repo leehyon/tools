@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-25T02:56:46.696Z",
+  "generatedAt": "2026-12-29T01:30:49.613Z",
   "tools": [
     {
       "name": "Starship",
@@ -7551,6 +7551,37 @@
         "Web"
       ],
       "timestamp": 1798167382
+    },
+    {
+      "name": "faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "tldr": "基于 CTranslate2 的 Whisper 语音转写实现，最高提速 4 倍且更省内存，支持 CPU/GPU、8 位量化与批量推理",
+      "scenarios": [
+        "将播客、会议录音批量转写为文字",
+        "为视频生成带时间戳的字幕",
+        "构建实时或近实时语音识别服务",
+        "对多语言音频进行语言检测与转写",
+        "配合说话人分离生成会议纪要",
+        "将转录结果导出为字幕或歌词文件"
+      ],
+      "tags": [
+        "Speech-to-Text",
+        "Whisper",
+        "CTranslate2",
+        "GPU Acceleration",
+        "Python Library"
+      ],
+      "categories": [
+        "Developer Tools",
+        "Media & Creativity"
+      ],
+      "platform": [
+        "Linux",
+        "Windows",
+        "Mac",
+        "Docker"
+      ],
+      "timestamp": 1798507826
     }
   ]
 }

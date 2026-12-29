@@ -6052,5 +6052,30 @@
     ],
     "tldr": "用彩色字体在英文单词上叠加读音提示，标出隐藏音、不发音字母与重音，帮助看清发音",
     "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-25-say-sans.md"
+  },
+  {
+    "month": "202612",
+    "name": "faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "timestamp": 1798507826,
+    "tags": [
+      "Speech-to-Text",
+      "Whisper",
+      "CTranslate2",
+      "GPU Acceleration",
+      "Python Library"
+    ],
+    "categories": [
+      "Developer Tools",
+      "Media & Creativity"
+    ],
+    "Platform": [
+      "Linux",
+      "Windows",
+      "Mac",
+      "Docker"
+    ],
+    "tldr": "基于 CTranslate2 的 Whisper 语音转写实现，最高提速 4 倍且更省内存，支持 CPU/GPU、8 位量化与批量推理",
+    "guide_markdown": "https://github.com/leehyon/kohstool-guide/blob/main/202612/2026-12-29-faster-whisper.md"
   }
 ]
